@@ -1,23 +1,18 @@
 {
-  "name": "lex-india",
-  "version": "1.0.0",
-  "description": "Lex India — Premier Legal Technology Platform for India",
+  "name": "legalgroup-web",
+  "version": "2.0.0",
   "private": true,
+  "description": "legalgroup.in — Legal Group, Delhi law practice website",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "check": "node scripts/check-content.mjs"
   },
   "dependencies": {
-    "@next/third-parties": "^16.3.2",
-    "framer-motion": "^11.2.0",
-    "next": "14.2.0",
-    "react": "^18.3.0",
-    "react-dom": "^18.3.0"
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
-  "devDependencies": {
-    "eslint": "^8.57.0",
-    "eslint-config-next": "14.2.0"
-  }
+  "engines": { "node": ">=20.9" }
 }
