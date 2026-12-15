@@ -4,6 +4,8 @@
 // 3. Emails an alert to the firm (Resend), if configured.
 // The visitor sees success only if at least one of 2 or 3 worked, so no enquiry is silently lost.
 
+import { FIRM } from '@/lib/firm';
+
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
@@ -56,7 +58,7 @@ async function toEmail(lead, crm) {
   const to = process.env.ENQUIRY_ALERT_TO;
   const from = process.env.ENQUIRY_ALERT_FROM;
   if (!key || !to || !from) return { ok: false, skipped: true };
-  const rows = [['Name', lead.name], ['Mobile', `+91 ${lead.phone}`], ['Email', lead.email || '—'], ['Matter', lead.matter], ['Message', lead.message || '—'], ['Page', lead.page || '—'], ['CRM', crm.ok ? `Saved${crm.status === 'duplicate' ? ' (repeat enquiry)' : ''}` : 'NOT saved — add it by hand']];
+  const rows = [['Name', lead.name], ['Mobile', `+91 ${lead.phone}`], ['Email', lead.email || '—'], ['Matter', lead.matter], ['Advocate', FIRM.advocates.find((a) => a.slug === FIRM.matterAdvocate?.[lead.matter])?.name || '—'], ['Message', lead.message || '—'], ['Page', lead.page || '—'], ['CRM', crm.ok ? `Saved${crm.status === 'duplicate' ? ' (repeat enquiry)' : ''}` : 'NOT saved — add it by hand']];
   const html = `<h2 style="font-family:Georgia,serif">New website enquiry</h2><table cellpadding="6" style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:14px">${rows.map(([k, v]) => `<tr><td style="color:#5A6575">${k}</td><td>${esc(v).replace(/\n/g, '<br>')}</td></tr>`).join('')}</table>`;
   try {
     const res = await fetch('https://api.resend.com/emails', {

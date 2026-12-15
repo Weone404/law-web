@@ -9,6 +9,9 @@ import { AREAS, areaBySlug, topicsOf } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
 import { lawBySlug } from '@/lib/content/laws';
 import { meta } from '@/lib/seo';
+import { advocateFor } from '@/lib/firm';
+
+const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
@@ -78,7 +81,7 @@ export default async function AreaPage({ params }) {
             <div className="mt"><Faq items={a.faqs} /></div>
           </section>
         </div>
-        <aside className="aside-sticky"><CtaCard /></aside>
+        <aside className="aside-sticky"><CtaCard advocate={advocateFor(a.slug, null)} matter={MATTER[a.slug]} /></aside>
       </div>
     </>
   );

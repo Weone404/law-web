@@ -8,6 +8,9 @@ import { GUIDES, guideBySlug } from '@/lib/content/guides';
 import { areaBySlug, topicBy } from '@/lib/content/practice';
 import { lawBySlug } from '@/lib/content/laws';
 import { meta } from '@/lib/seo';
+import { advocateFor } from '@/lib/firm';
+
+const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
@@ -58,7 +61,7 @@ export default async function GuidePage({ params }) {
           <p className="small muted">This guide explains the law in general terms. It is not legal advice for your situation.</p>
         </article>
         <aside className="aside-sticky stack-l">
-          <CtaCard />
+          <CtaCard advocate={advocateFor(g.area, null)} matter={MATTER[g.area]} />
           <Toc items={g.sections.map((s) => [id(s.h2), s.h2])} />
         </aside>
       </div>

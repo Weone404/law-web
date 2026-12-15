@@ -8,7 +8,12 @@ const MATTERS = ['Criminal', 'Family', 'Property', 'Civil', 'Other'];
 export default function EnquiryForm({ compact = false, defaultMatter = '' }) {
   const [state, setState] = useState({ status: 'idle', message: '' });
   const started = useRef(0);
-  useEffect(() => { started.current = Date.now(); }, []);
+  const matterRef = useRef(null);
+  useEffect(() => {
+    started.current = Date.now();
+    const m = new URLSearchParams(window.location.search).get('matter');
+    if (m && MATTERS.includes(m) && matterRef.current) matterRef.current.value = m;
+  }, []);
 
   async function onSubmit(e) {
     e.preventDefault();
@@ -42,7 +47,7 @@ export default function EnquiryForm({ compact = false, defaultMatter = '' }) {
       <label className="field"><span>Mobile number</span><input name="phone" type="tel" inputMode="tel" autoComplete="tel" required pattern="[0-9+ \-]{10,16}" maxLength={16} placeholder="10-digit number" /></label>
       <label className="field"><span>Email <span className="hint">(optional)</span></span><input name="email" type="email" autoComplete="email" maxLength={200} /></label>
       <label className="field"><span>Type of matter</span>
-        <select name="matter" defaultValue={defaultMatter} required>
+        <select ref={matterRef} name="matter" defaultValue={defaultMatter} required>
           <option value="" disabled>Choose one</option>
           {MATTERS.map((m) => <option key={m} value={m}>{m}</option>)}
         </select>

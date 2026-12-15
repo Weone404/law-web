@@ -13,12 +13,13 @@ export function MetaLine() {
   );
 }
 
-export function CtaCard({ title = 'Need an advocate to read your papers?', text = 'Share your documents. An advocate reviews them and replies with your options, the likely timeline and fees. No obligation.' }) {
+export function CtaCard({ advocate = null, matter = '', title = 'Need an advocate to read your papers?', text = 'Share your documents. An advocate reviews them and replies with your options, the likely timeline and fees. No obligation.' }) {
   return (
     <div className="card card-elev stack">
+      {advocate && <p className="small"><span className="tag" style={{ display: 'block', marginBottom: 4 }}>Advocate for this matter</span><Link href={`/advocates#${advocate.slug}`} style={{ fontFamily: 'var(--font-serif)', fontSize: 20, textDecoration: 'none' }}>{advocate.name}</Link></p>}
       <p className="h3" style={{ fontSize: 22 }}>{title}</p>
       <p className="small muted">{text}</p>
-      <Link href="/contact#enquiry" className="btn btn-primary">Request a document review<Arrow /></Link>
+      <Link href={matter ? `/contact?matter=${matter}#enquiry` : '/contact#enquiry'} className="btn btn-primary">Request a document review<Arrow /></Link>
     </div>
   );
 }

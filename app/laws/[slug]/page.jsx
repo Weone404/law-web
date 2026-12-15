@@ -9,6 +9,9 @@ import { LAWS, lawBySlug } from '@/lib/content/laws';
 import { topicBy } from '@/lib/content/practice';
 import { INDIA_CODE } from '@/lib/site';
 import { meta } from '@/lib/seo';
+import { advocateFor } from '@/lib/firm';
+
+const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
@@ -56,7 +59,7 @@ export default async function LawPage({ params }) {
           <Sources items={[[`${l.name} — full text on India Code (Legislative Department, Government of India)`, INDIA_CODE]]} />
           <p className="small muted">A summary for general information. Always read the current text of the statute and any amendments before relying on it.</p>
         </article>
-        <aside className="aside-sticky stack-l"><CtaCard /></aside>
+        <aside className="aside-sticky stack-l"><CtaCard advocate={advocateFor(l.area, null)} matter={MATTER[l.area]} /></aside>
       </div>
       {topics.length > 0 && (
         <section className="section band-sand" aria-labelledby="rel-h">

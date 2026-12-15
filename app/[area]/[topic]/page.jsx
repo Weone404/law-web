@@ -10,6 +10,9 @@ import { guideBySlug } from '@/lib/content/guides';
 import { lawBySlug } from '@/lib/content/laws';
 import { INDIA_CODE } from '@/lib/site';
 import { meta } from '@/lib/seo';
+import { advocateFor } from '@/lib/firm';
+
+const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
@@ -88,7 +91,7 @@ export default async function TopicPage({ params }) {
         </article>
 
         <aside className="aside-sticky stack-l">
-          <CtaCard />
+          <CtaCard advocate={advocateFor(area, topic)} matter={MATTER[area]} />
           <Toc items={toc} />
         </aside>
       </div>
