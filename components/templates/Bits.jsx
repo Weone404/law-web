@@ -19,7 +19,7 @@ export function CtaCard({ advocate = null, matter = '', title = 'Need an advocat
       {advocate && <p className="small"><span className="tag" style={{ display: 'block', marginBottom: 4 }}>Advocate for this matter</span><Link href={`/advocates#${advocate.slug}`} style={{ fontFamily: 'var(--font-serif)', fontSize: 20, textDecoration: 'none' }}>{advocate.name}</Link></p>}
       <p className="h3" style={{ fontSize: 22 }}>{title}</p>
       <p className="small muted">{text}</p>
-      <Link href={matter ? `/contact?matter=${matter}#enquiry` : '/contact#enquiry'} className="btn btn-primary">Request a document review<Arrow /></Link>
+      <Link href={matter ? `/contact?matter=${matter}#enquiry` : '/contact#enquiry'} className="btn btn-primary">Request a review<Arrow /></Link>
     </div>
   );
 }

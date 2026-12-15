@@ -6,7 +6,7 @@ import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
 const T = 'Contact Legal Justice Group | Ask an Advocate';
-const D = 'Contact Legal Justice Group: send your matter for an advocate to review, or reach the office by phone, WhatsApp or email. No obligation.';
+const D = 'Contact Legal Justice Group: send your matter for an advocate to review, or reach the office by phone or WhatsApp. No obligation to go ahead.';
 export const metadata = meta({ path: '/contact', title: T, description: D });
 
 export default function Contact() {

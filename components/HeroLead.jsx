@@ -115,7 +115,7 @@ export default function HeroLead({ items, lede }) {
 
       <div className="chips" aria-label="Popular matters">
         <span className="chips-label">Popular:</span>
-        {ROTATION.slice(0, 8).map((r, k) => (
+        {ROTATION.slice(0, 5).map((r, k) => (
           <Link key={r.href} href={r.href} className={`chip${k === i ? ' is-on' : ''}`}>{r.word}</Link>
         ))}
       </div>

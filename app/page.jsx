@@ -76,8 +76,6 @@ export default function Home() {
       <JsonLd data={graph(webPageNode({ path: '/', name: TITLE, description: DESC }), personNodes(), faqNode('/', faqs))} />
 
       <section className="hero grain" aria-label="Introduction">
-        <div className="hero-glow" aria-hidden="true" />
-        <div className="hero-seal" aria-hidden="true"><Seal size={720} src="/brand/seal-720.webp" /></div>
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <div className="hero-emblem">
@@ -89,6 +87,14 @@ export default function Home() {
           <div className="hero-side" id="enquiry">
             <div className="enq"><EnquiryForm compact variant="glass" /></div>
           </div>
+        </div>
+        <div className="wrap">
+          <dl className="hero-facts">
+            <div><dt>Advocates</dt><dd>{n}</dd></div>
+            {seniors.length > 0 && <div><dt>Senior Advocates</dt><dd>{seniors.length}</dd></div>}
+            <div><dt>Practice areas</dt><dd>{AREAS.length}</dd></div>
+            <div><dt>Types of matter</dt><dd>{TOPICS.length}</dd></div>
+          </dl>
         </div>
       </section>
 

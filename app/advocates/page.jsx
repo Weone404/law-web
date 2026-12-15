@@ -19,7 +19,7 @@ export default function Advocates() {
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
         <h1 className="h1-page">Our advocates</h1>
-        <p className="answer">{FIRM.advocates.length ? `Legal Justice Group is a group of ${FIRM.advocates.length} advocates: ${FIRM.advocates.map((a) => a.name).join(', ')}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Justice Group’s advocates.'}</p>
+        <p className="answer">{FIRM.advocates.length ? `Legal Justice Group is a group of ${["","one","two","three","four","five","six","seven","eight","nine","ten"][FIRM.advocates.length] || FIRM.advocates.length} advocates: ${FIRM.advocates.slice(0, -1).map((a) => a.name).join(", ")} and ${FIRM.advocates.at(-1).name}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Justice Group’s advocates.'}</p>
       </div></header>
       <section className="section">
         <div className="wrap">
