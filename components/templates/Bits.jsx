@@ -1,10 +1,10 @@
 import Link from 'next/link';
 import { CONTENT_UPDATED, formatDate } from '@/lib/site';
-import { leadAdvocate } from '@/lib/firm';
+import { reviewer } from '@/lib/firm';
 import { Arrow, Check, Cross } from '../Icons';
 
 export function MetaLine() {
-  const lead = leadAdvocate();
+  const lead = reviewer();
   return (
     <p className="meta-line">
       <span>Last updated <time dateTime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time></span>

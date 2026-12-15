@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { Arrow, RowArrow } from '@/components/Icons';
 import { AREAS } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
-import { FIRM, firmCourts, leadAdvocate } from '@/lib/firm';
+import { FIRM, advocateNames, firmCourts } from '@/lib/firm';
 import { meta } from '@/lib/seo';
 import { faqNode, graph, personNodes, webPageNode } from '@/lib/schema';
 
@@ -28,7 +28,8 @@ function homeFaqs() {
 }
 
 export default function Home() {
-  const lead = leadAdvocate();
+  const names = advocateNames();
+  const nameList = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
   const faqs = homeFaqs();
   const featured = ['bail-vs-anticipatory-bail', 'mutual-consent-divorce-process-delhi', 'how-to-file-an-fir-in-delhi'].map((s) => GUIDES.find((g) => g.slug === s));
   let n = 0;
@@ -44,9 +45,7 @@ export default function Home() {
             <p className="eyebrow">Advocates · {FIRM.city}</p>
             <h1 className="h1" style={{ marginTop: 28 }}>Clear counsel for criminal, family and property matters <em>in Delhi.</em></h1>
             <p className="lede">
-              {lead
-                ? `Legal Group is a Delhi law practice led by ${lead.name}, enrolled with the ${lead.barCouncil}. We read your papers, explain your options in plain language and represent you before Delhi’s courts.`
-                : 'Legal Group is a Delhi law practice for criminal, family, property and civil matters. We read your papers, explain your options in plain language and represent you before Delhi’s courts.'}
+              Legal Group is a Delhi law practice for criminal, family, property and civil matters{nameList ? `, with ${nameList}` : ''}. We read your papers, explain your options in plain language and represent you before Delhi’s courts.
             </p>
             <div className="actions">
               <Link href="/contact#enquiry" className="btn btn-primary">Request a document review<Arrow /></Link>
@@ -86,26 +85,19 @@ export default function Home() {
         </div>
       </section>
 
-      {lead && (
+      {FIRM.advocates.length > 0 && (
         <section className="section" aria-labelledby="adv-h">
-          <div className="wrap grid-12" style={{ alignItems: 'center' }}>
-            <div className="c-5">
-              {lead.photo
-                // eslint-disable-next-line @next/next/no-img-element
-                ? <img src={lead.photo} alt={`Portrait of ${lead.name}`} width="480" height="600" loading="lazy" style={{ width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover' }} />
-                : null}
+          <div className="wrap grid-12">
+            <div className="c-4 stack">
+              <p className="num">{num()}</p>
+              <h2 id="adv-h" className="h2">Who will you speak to?</h2>
+              <p className="lede">Your matter is reviewed by one of Legal Group’s advocates.</p>
             </div>
-            <div className="c-off-7-6 stack">
-              <p className="num">{num()} · Who you will speak to</p>
-              <h2 id="adv-h" className="h2">{lead.name}</h2>
-              <dl className="facts">
-                {lead.enrolment && <div><dt>Enrolment</dt><dd>{lead.enrolment}, {lead.barCouncil}{lead.enrolledYear ? `, ${lead.enrolledYear}` : ''}</dd></div>}
-                {lead.qualifications && <div><dt>Qualifications</dt><dd>{lead.qualifications}</dd></div>}
-                {lead.practiceAreas?.length > 0 && <div><dt>Practice areas</dt><dd>{lead.practiceAreas.join(', ')}</dd></div>}
-                {lead.courts?.length > 0 && <div><dt>Courts</dt><dd>{lead.courts.join(', ')}</dd></div>}
-              </dl>
-              <Link href="/advocates" className="link-u">All advocates</Link>
-            </div>
+            <ul className="c-off-6-7 rowlist">
+              {FIRM.advocates.map((a) => (
+                <li key={a.slug}><a href={`/advocates#${a.slug}`} className="rowlink"><div><h3 className="h3">{a.name}</h3>{a.practiceAreas?.length > 0 && <p>{a.practiceAreas.join(', ')}</p>}</div><RowArrow /></a></li>
+              ))}
+            </ul>
           </div>
         </section>
       )}
