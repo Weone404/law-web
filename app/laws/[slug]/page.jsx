@@ -59,7 +59,7 @@ export default async function LawPage({ params }) {
           <Sources items={[[`${l.name} — full text on India Code (Legislative Department, Government of India)`, INDIA_CODE]]} />
           <p className="small muted">A summary for general information. Always read the current text of the statute and any amendments before relying on it.</p>
         </article>
-        <aside className="aside-sticky stack-l"><CtaCard advocate={advocateFor(l.area, null)} matter={MATTER[l.area]} /></aside>
+        <aside className="aside-sticky stack-l"><CtaCard advocate={advocateFor(l.topics[0]?.[0] || l.area, l.topics[0]?.[1] || null)} matter={MATTER[l.area]} /></aside>
       </div>
       {topics.length > 0 && (
         <section className="section band-sand" aria-labelledby="rel-h">

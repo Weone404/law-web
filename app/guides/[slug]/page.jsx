@@ -61,7 +61,7 @@ export default async function GuidePage({ params }) {
           <p className="small muted">This guide explains the law in general terms. It is not legal advice for your situation.</p>
         </article>
         <aside className="aside-sticky stack-l">
-          <CtaCard advocate={advocateFor(g.area, null)} matter={MATTER[g.area]} />
+          <CtaCard advocate={advocateFor(g.related.topics[0]?.[0] || g.area, g.related.topics[0]?.[1] || null)} matter={MATTER[g.area]} />
           <Toc items={g.sections.map((s) => [id(s.h2), s.h2])} />
         </aside>
       </div>

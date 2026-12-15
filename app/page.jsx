@@ -6,6 +6,7 @@ import { Arrow, RowArrow } from '@/components/Icons';
 import { AREAS } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
 import { FIRM, firmCourts } from '@/lib/firm';
+import { advocatesWithMatters } from '@/lib/advocates';
 import { meta } from '@/lib/seo';
 import { faqNode, graph, personNodes, webPageNode } from '@/lib/schema';
 
@@ -97,8 +98,8 @@ export default function Home() {
               <p className="lede">Your matter is reviewed by one of Legal Group’s advocates.</p>
             </div>
             <ul className="c-off-6-7 rowlist">
-              {FIRM.advocates.map((a) => (
-                <li key={a.slug}><a href={`/advocates#${a.slug}`} className="rowlink"><div><h3 className="h3">{a.name}</h3>{a.practiceAreas?.length > 0 && <p>{a.practiceAreas.join(', ')}</p>}</div><RowArrow /></a></li>
+              {advocatesWithMatters().map((a) => (
+                <li key={a.slug}><a href={`/advocates#${a.slug}`} className="rowlink"><div><h3 className="h3">{a.name}</h3>{a.matters.length > 0 && <p>{a.matters.map((m) => m.name).join(', ')}</p>}</div><RowArrow /></a></li>
               ))}
             </ul>
           </div>
