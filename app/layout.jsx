@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
 import MobileBar from '@/components/MobileBar';
-import DisclaimerDialog from '@/components/DisclaimerDialog';
 import Analytics from '@/components/Analytics';
 import JsonLd from '@/components/JsonLd';
 import { SITE_URL } from '@/lib/site';
@@ -38,7 +37,6 @@ export default function RootLayout({ children }) {
         <main id="main">{children}</main>
         <Footer />
         <MobileBar tel={tel} wa={whatsappUrl()} />
-        <DisclaimerDialog />
         <Analytics />
       </body>
     </html>

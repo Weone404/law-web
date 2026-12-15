@@ -223,15 +223,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .enq .form-status.ok { background: rgba(80, 160, 110, .15); border-color: rgba(120, 200, 150, .4); color: #DFF3E6; }
 .enq .form-status.err { background: rgba(200, 80, 80, .15); border-color: rgba(230, 140, 140, .45); color: #F8E1E1; }
 .trust { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 16px; font-size: 13px; color: var(--on-navy-2); }
-.trust span { display: inline-flex; align-items: center; gap: 6px; }
+.trust span { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
 .trust svg { color: var(--gold-light); }
 /* Matter chips (radio pills) */
 .mchips { border: 0; margin: 0; padding: 0; min-width: 0; }
 .mchips legend { font-size: 14px; font-weight: 600; margin-bottom: 8px; padding: 0; }
-.mchips .row { display: flex; flex-wrap: wrap; gap: 8px; }
+.mchips .row { display: flex; flex-wrap: wrap; gap: 6px; }
 .mchips label { position: relative; }
 .mchips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.mchips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 15px; border-radius: var(--r-pill); font-size: 14.5px; font-weight: 500; border: 1px solid var(--field); background: #FBF8F1; color: var(--ink); transition: all .3s var(--ease); }
+.mchips span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: var(--r-pill); font-size: 14px; font-weight: 500; border: 1px solid var(--field); background: #FBF8F1; color: var(--ink); transition: all .3s var(--ease); }
 .mchips input:checked + span { background: var(--navy-900); border-color: var(--navy-900); color: var(--ivory); }
 .mchips input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
 .enq .mchips legend { color: #E6EAF1; }
@@ -466,4 +466,7 @@ tr:last-child td { border-bottom: 0; }
 .tel-wrap { position: relative; display: block; }
 .tel-cc { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); font-weight: 500; font-size: 16px; color: var(--muted); pointer-events: none; }
 .enq .tel-cc { color: var(--on-navy-2); }
-.tel-wrap input { padding-left: 54px; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.tel-wrap input { padding-left: 52px; padding-right: 44px; font-variant-numeric: tabular-nums; text-overflow: clip; }
+.enq .form-row-2 { grid-template-columns: minmax(0, 1fr); }
+.form-row-2 > * { min-width: 0; }
+.field input { min-width: 0; }
