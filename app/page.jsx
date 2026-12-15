@@ -5,7 +5,7 @@ import JsonLd from '@/components/JsonLd';
 import { Arrow, RowArrow } from '@/components/Icons';
 import { AREAS } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
-import { FIRM, advocateNames, firmCourts } from '@/lib/firm';
+import { FIRM, firmCourts } from '@/lib/firm';
 import { meta } from '@/lib/seo';
 import { faqNode, graph, personNodes, webPageNode } from '@/lib/schema';
 
@@ -28,8 +28,11 @@ function homeFaqs() {
 }
 
 export default function Home() {
-  const names = advocateNames();
-  const nameList = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names.at(-1)}` : names[0];
+  const seniors = FIRM.advocates.filter((a) => a.title === 'Senior Advocate').map((a) => a.name.replace(/^Senior Advocate /, ''));
+  const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const groupLine = FIRM.advocates.length > 1
+    ? `, with a group of ${words[FIRM.advocates.length] || FIRM.advocates.length} advocates${seniors.length ? ` including Senior Advocate${seniors.length > 1 ? 's' : ''} ${seniors.join(' and ')}` : ''}`
+    : FIRM.advocates.length === 1 ? `, with ${FIRM.advocates[0].name}` : '';
   const faqs = homeFaqs();
   const featured = ['bail-vs-anticipatory-bail', 'mutual-consent-divorce-process-delhi', 'how-to-file-an-fir-in-delhi'].map((s) => GUIDES.find((g) => g.slug === s));
   let n = 0;
@@ -45,7 +48,7 @@ export default function Home() {
             <p className="eyebrow">Advocates · {FIRM.city}</p>
             <h1 className="h1" style={{ marginTop: 28 }}>Clear counsel for criminal, family and property matters <em>in Delhi.</em></h1>
             <p className="lede">
-              Legal Group is a Delhi law practice for criminal, family, property and civil matters{nameList ? `, with ${nameList}` : ''}. We read your papers, explain your options in plain language and represent you before Delhi’s courts.
+              Legal Group is a Delhi law practice for criminal, family, property and civil matters{groupLine}. We read your papers, explain your options in plain language and represent you before Delhi’s courts.
             </p>
             <div className="actions">
               <Link href="/contact#enquiry" className="btn btn-primary">Request a document review<Arrow /></Link>

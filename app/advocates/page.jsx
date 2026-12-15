@@ -6,7 +6,7 @@ import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, personNodes, webPageNode } from '@/lib/schema';
 
 const T = 'Our Advocates | Legal Group, Delhi';
-const D = 'The advocates of Legal Group, a Delhi law practice for criminal, family, property and civil matters: Advocate Nitin Rana and Advocate Meenu.';
+const D = 'The advocates of Legal Group, Delhi, including Senior Advocates Rajbir Singh Rana and Ravinder Tomar, for criminal, family, property and civil cases.';
 // Names alone make a thin page: it stays out of search results until profile details are added in lib/firm.js.
 export const metadata = meta({ path: '/advocates', title: T, description: D, noindex: !hasAdvocateDetails() });
 
@@ -18,32 +18,31 @@ export default function Advocates() {
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
         <h1 className="h1-page">Our advocates</h1>
-        <p className="answer">{FIRM.advocates.length ? `Legal Group’s advocates are ${FIRM.advocates.map((a) => a.name).join(' and ')}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Group’s advocates.'}</p>
+        <p className="answer">{FIRM.advocates.length ? `Legal Group is a group of ${FIRM.advocates.length} advocates: ${FIRM.advocates.map((a) => a.name).join(', ')}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Group’s advocates.'}</p>
       </div></header>
       <section className="section">
         <div className="wrap">
           {FIRM.advocates.length === 0 ? (
             <p className="lede">Advocate profiles will appear here once their details are verified. To speak to an advocate now, <Link href="/contact#enquiry">send a request for review</Link>.</p>
           ) : (
-            <div className="stack-l">
+            <ul className="tiles" style={{ listStyle: 'none' }}>
               {FIRM.advocates.map((a) => (
-                <article key={a.slug} id={a.slug} className="grid-12" style={{ alignItems: 'start', scrollMarginTop: 120 }}>
-                  <div className="c-4">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    {a.photo && <img src={a.photo} alt={`Portrait of ${a.name}`} width="400" height="500" loading="lazy" style={{ width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover' }} />}
-                  </div>
-                  <div className="c-off-6-7 stack">
-                    <h2 className="h2">{a.name}</h2>
-                    <dl className="facts">
-                      {a.barCouncil && <div><dt>Bar Council</dt><dd>{a.barCouncil}{a.enrolledYear ? `, enrolled ${a.enrolledYear}` : ''}</dd></div>}
-                      {a.qualifications && <div><dt>Qualifications</dt><dd>{a.qualifications}</dd></div>}
+                <li key={a.slug} id={a.slug} className="card" style={{ scrollMarginTop: 120 }}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  {a.photo && <img src={a.photo} alt={`Portrait of ${a.name}`} width="400" height="500" loading="lazy" style={{ width: '100%', height: 'auto', aspectRatio: '4 / 5', objectFit: 'cover', marginBottom: 20 }} />}
+                  {a.title && <p className="tag">{a.title}</p>}
+                  <h2 className="h3" style={{ marginTop: a.title ? 8 : 0 }}>{a.name}</h2>
+                  {(a.practiceAreas?.length > 0 || a.courts?.length > 0 || a.qualifications || a.barCouncil) && (
+                    <dl className="facts mt">
                       {a.practiceAreas?.length > 0 && <div><dt>Practice areas</dt><dd>{a.practiceAreas.join(', ')}</dd></div>}
                       {a.courts?.length > 0 && <div><dt>Courts</dt><dd>{a.courts.join(', ')}</dd></div>}
+                      {a.qualifications && <div><dt>Qualifications</dt><dd>{a.qualifications}</dd></div>}
+                      {a.barCouncil && <div><dt>Bar Council</dt><dd>{a.barCouncil}{a.enrolledYear ? `, enrolled ${a.enrolledYear}` : ''}</dd></div>}
                     </dl>
-                  </div>
-                </article>
+                  )}
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
       </section>
