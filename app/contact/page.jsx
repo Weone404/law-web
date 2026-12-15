@@ -27,7 +27,7 @@ export default function Contact() {
           <div className="c-5 stack">
             <h2 className="h2" style={{ fontSize: 32 }}>Reach the office</h2>
             <dl className="facts">
-              {addr.length > 0 && <div><dt>Office</dt><dd>{addr.map((l) => <span key={l} style={{ display: 'block' }}>{l}</span>)}{FIRM.googleBusinessProfile && <a href={FIRM.googleBusinessProfile} target="_blank" rel="noopener noreferrer">Open in Google Maps</a>}</dd></div>}
+              {addr.length > 0 && <div><dt>Office</dt><dd>{addr.map((l) => <span key={l} style={{ display: 'block' }}>{l}</span>)}<a className="link-u" style={{ display: 'inline-block', marginTop: 8 }} href={FIRM.googleBusinessProfile || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr.join(', '))}`} target="_blank" rel="noopener noreferrer" data-event="directions_click">Get directions</a></dd></div>}
               {tel && <div><dt>Phone</dt><dd><a href={`tel:${tel}`} data-event="call_click">{phoneDisplay()}</a></dd></div>}
               {wa && <div><dt>WhatsApp</dt><dd><a href={wa} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click">Message on WhatsApp</a></dd></div>}
               {FIRM.email && <div><dt>Email</dt><dd><a href={`mailto:${FIRM.email}`}>{FIRM.email}</a></dd></div>}

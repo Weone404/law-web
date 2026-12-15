@@ -33,14 +33,7 @@ export function Tldr({ items }) {
   );
 }
 
-export function Toc({ items }) {
-  return (
-    <nav aria-label="On this page" className="toc">
-      <p className="tag" style={{ marginBottom: 8 }}>On this page</p>
-      {items.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-    </nav>
-  );
-}
+export { default as Toc } from '../Toc';
 
 export function CheckList({ items, negative = false }) {
   return <ul className="checks">{items.map((t) => <li key={t}>{negative ? <Cross /> : <Check />}<span>{t}</span></li>)}</ul>;

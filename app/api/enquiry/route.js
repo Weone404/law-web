@@ -94,6 +94,7 @@ export async function POST(req) {
   const matter = MATTERS.has(body.matter) ? body.matter : '';
   const message = clean(body.message, 1000);
   if (name.length < 2) return json(422, { error: 'Please enter your name.' });
+  if (/[0-9]/.test(name) || !/\p{L}/u.test(name)) return json(422, { error: 'Please enter your name using letters only.' });
   if (!phone) return json(422, { error: 'Please enter a valid 10-digit Indian mobile number.' });
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return json(422, { error: 'Please check the email address.' });
   if (!matter) return json(422, { error: 'Please choose the type of matter.' });
