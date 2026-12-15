@@ -8,7 +8,7 @@ export function MetaLine() {
   return (
     <p className="meta-line">
       <span>Last updated <time dateTime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time></span>
-      {lead ? <span>Reviewed by <Link href="/advocates">{lead.name}</Link></span> : <span>By Legal Group</span>}
+      {lead ? <span>Reviewed by <Link href="/advocates">{lead.name}</Link></span> : <span>By Legal Justice Group</span>}
     </p>
   );
 }

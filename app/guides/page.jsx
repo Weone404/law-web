@@ -7,7 +7,7 @@ import { AREAS } from '@/lib/content/practice';
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-const T = 'Legal Guides in Plain Language | Legal Group, Delhi';
+const T = 'Legal Guides in Plain Language | Legal Justice Group';
 const D = 'Plain-language guides to Indian law: filing an FIR, bail, cheque bounce, mutual consent divorce, property title checks and consumer complaints.';
 export const metadata = meta({ path: '/guides', title: T, description: D });
 

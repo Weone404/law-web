@@ -87,7 +87,7 @@ export default async function TopicPage({ params }) {
 
           {t.cases.length > 0 && (<><h2>Key judgments</h2><ul>{t.cases.map((c) => <li key={c}>{c}</li>)}</ul></>)}
 
-          <Sources items={[['Statute text on India Code (Legislative Department, Government of India)', INDIA_CODE], ...laws.map((l) => [`${l.name} — Legal Group guide`, `/laws/${l.slug}`])]} />
+          <Sources items={[['Statute text on India Code (Legislative Department, Government of India)', INDIA_CODE], ...laws.map((l) => [`${l.name} — Legal Justice Group guide`, `/laws/${l.slug}`])]} />
         </article>
 
         <aside className="aside-sticky stack-l">

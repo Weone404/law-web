@@ -5,8 +5,8 @@ import { FIRM, addressLines, phoneDisplay, phoneE164, whatsappUrl } from '@/lib/
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-const T = 'Contact Legal Group | Ask an Advocate in Delhi';
-const D = 'Contact Legal Group in Delhi: send your matter for an advocate to review, or reach the office by phone, WhatsApp or email. No obligation.';
+const T = 'Contact Legal Justice Group | Ask an Advocate';
+const D = 'Contact Legal Justice Group: send your matter for an advocate to review, or reach the office by phone, WhatsApp or email. No obligation.';
 export const metadata = meta({ path: '/contact', title: T, description: D });
 
 export default function Contact() {
@@ -19,7 +19,7 @@ export default function Contact() {
       <JsonLd data={graph(webPageNode({ path: '/contact', name: T, description: D, type: 'ContactPage' }), breadcrumbNode(crumbs))} />
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
-        <h1 className="h1-page">Contact Legal Group</h1>
+        <h1 className="h1-page">Contact Legal Justice Group</h1>
         <p className="answer">Send your matter through the form and an advocate will review it and reply with your options, the likely timeline and fees. There is no obligation to go ahead.</p>
       </div></header>
       <section className="section">

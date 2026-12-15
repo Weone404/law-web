@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef } from 'react';
+import { Seal } from './Icons';
 
 // Bar Council of India disclaimer, shown once per visitor. Legally required notices are an
 // accepted exception to Google's intrusive-interstitial guidance.
@@ -21,8 +22,9 @@ export default function DisclaimerDialog() {
   return (
     <dialog ref={ref} className="dlg" aria-labelledby="dlg-title" onCancel={(e) => e.preventDefault()}>
       <div className="dlg-body">
+        <div className="dlg-seal"><Seal size={64} src="/brand/seal-192.webp" /></div>
         <h2 id="dlg-title">Disclaimer</h2>
-        <p>The Bar Council of India does not permit advocates to solicit work or advertise. By continuing, you confirm that you are seeking information about Legal Group of your own accord and that there has been no advertisement, solicitation or inducement by Legal Group or its members.</p>
+        <p>The Bar Council of India does not permit advocates to solicit work or advertise. By continuing, you confirm that you are seeking information about Legal Justice Group of your own accord and that there has been no advertisement, solicitation or inducement by Legal Justice Group or its members.</p>
         <p>Content on this website is for general information only. It is not legal advice and does not create an advocate–client relationship. <Link href="/disclaimer">Read the full disclaimer</Link>.</p>
         <div className="actions mt-l">
           <button type="button" className="btn btn-primary" onClick={agree} autoFocus>I understand and wish to continue</button>

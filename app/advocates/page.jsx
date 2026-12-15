@@ -6,8 +6,8 @@ import { advocatesWithMatters, hasProfiles } from '@/lib/advocates';
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, personNodes, webPageNode } from '@/lib/schema';
 
-const T = 'Our Advocates | Legal Group, Delhi';
-const D = 'The advocates of Legal Group, Delhi, including Senior Advocates Rajbir Singh Rana and Ravinder Tomar, for criminal, family, property and civil cases.';
+const T = 'Our Advocates | Legal Justice Group';
+const D = 'The advocates of Legal Justice Group, including Senior Advocates Rajbir Singh Rana and Ravinder Tomar, for criminal, family, property and civil cases.';
 // Names alone make a thin page: it stays out of search results until profile details are added in lib/firm.js.
 export const metadata = meta({ path: '/advocates', title: T, description: D, noindex: !hasProfiles() });
 
@@ -19,7 +19,7 @@ export default function Advocates() {
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
         <h1 className="h1-page">Our advocates</h1>
-        <p className="answer">{FIRM.advocates.length ? `Legal Group is a group of ${FIRM.advocates.length} advocates: ${FIRM.advocates.map((a) => a.name).join(', ')}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Group’s advocates.'}</p>
+        <p className="answer">{FIRM.advocates.length ? `Legal Justice Group is a group of ${FIRM.advocates.length} advocates: ${FIRM.advocates.map((a) => a.name).join(', ')}. In line with Bar Council of India rules, this page gives only factual particulars.` : 'In line with Bar Council of India rules, this page gives only factual particulars about Legal Justice Group’s advocates.'}</p>
       </div></header>
       <section className="section">
         <div className="wrap">

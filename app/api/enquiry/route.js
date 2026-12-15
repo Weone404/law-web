@@ -104,7 +104,7 @@ export async function POST(req) {
     page: clean(body.page, 200) || null,
     utm_source: clean(body.utm_source, 200) || null, utm_medium: clean(body.utm_medium, 200) || null,
     utm_campaign: clean(body.utm_campaign, 200) || null, gclid: clean(body.gclid, 200) || null,
-    consent: true, consent_at: new Date().toISOString(), consent_text: 'I agree that Legal Group may use these details to reply to my enquiry, as set out in the privacy notice.',
+    consent: true, consent_at: new Date().toISOString(), consent_text: 'I agree that Legal Justice Group may use these details to reply to my enquiry, as set out in the privacy notice.',
   };
 
   const crm = await toCrm(lead);

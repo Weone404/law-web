@@ -3,7 +3,7 @@ import { FIRM } from '@/lib/firm';
 import { CONTENT_UPDATED, formatDate } from '@/lib/site';
 import { meta } from '@/lib/seo';
 
-export const metadata = meta({ path: '/privacy-policy', title: 'Privacy Notice | Legal Group', description: 'How Legal Group uses personal data from its enquiry form under the Digital Personal Data Protection Act, 2023, and how to use your rights.' });
+export const metadata = meta({ path: '/privacy-policy', title: 'Privacy Notice | Legal Justice Group', description: 'How Legal Justice Group uses personal data from its enquiry form under the Digital Personal Data Protection Act, 2023, and how to use your rights.' });
 
 export default function Privacy() {
   const contact = FIRM.email ? <a href={`mailto:${FIRM.email}`}>{FIRM.email}</a> : 'the contact form on this website';
@@ -16,7 +16,7 @@ export default function Privacy() {
       </div></header>
       <div className="wrap article"><div className="prose">
         <h2>Who is responsible for your data?</h2>
-        <p>Legal Group is the data fiduciary for personal data collected through this website, under the Digital Personal Data Protection Act, 2023.</p>
+        <p>Legal Justice Group is the data fiduciary for personal data collected through this website, under the Digital Personal Data Protection Act, 2023.</p>
         <h2>What data do we collect, and why?</h2>
         <p>When you send an enquiry, we collect your name, mobile number, the type of matter, and, if you choose to give them, your email address and a short description. We use this only to reply to your enquiry and to arrange a consultation if you ask for one. We also record the page you sent it from and any campaign tags in the link, so we know how people find us.</p>
         <p>We use Google Analytics to understand how the website is used. It collects information such as pages visited and device type. It does not receive the details you type into the form.</p>

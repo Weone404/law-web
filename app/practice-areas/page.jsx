@@ -6,9 +6,9 @@ import { AREAS, topicsOf } from '@/lib/content/practice';
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-const T = 'Practice Areas: Criminal, Family, Property, Civil | Legal Group';
-const D = 'Legal Group practice areas in Delhi: criminal law, family law, property law and civil court work, with a plain-language page for each type of matter.';
-export const metadata = meta({ path: '/practice-areas', title: 'Practice Areas | Legal Group, Delhi', description: D });
+const T = 'Practice Areas: Criminal, Family, Property, Civil';
+const D = 'Legal Justice Group practice areas: criminal law, family law, property law and civil court work, with a plain-language page for each type of matter.';
+export const metadata = meta({ path: '/practice-areas', title: 'Practice Areas | Legal Justice Group', description: D });
 
 export default function PracticeAreas() {
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Practice areas', href: '/practice-areas' }];
@@ -18,7 +18,7 @@ export default function PracticeAreas() {
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
         <h1 className="h1-page">Practice areas</h1>
-        <p className="answer">Legal Group handles four kinds of matters in Delhi: criminal law, family law, property law, and civil court work. Each page below explains the law, the process, the documents you need and realistic timelines.</p>
+        <p className="answer">Legal Justice Group handles four kinds of matters: criminal law, family law, property law, and civil court work. Each page below explains the law, the process, the documents you need and realistic timelines.</p>
       </div></header>
       {AREAS.map((a, i) => (
         <section key={a.slug} className="section" aria-labelledby={`a-${a.slug}`}>

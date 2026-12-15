@@ -50,7 +50,7 @@ export default async function AreaPage({ params }) {
           <div className="prose">{a.intro.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}</div>
 
           <section aria-labelledby="topics-h">
-            <h2 id="topics-h" className="h2">Which {a.name.toLowerCase()} matters does Legal Group handle?</h2>
+            <h2 id="topics-h" className="h2">Which {a.name.toLowerCase()} matters does Legal Justice Group handle?</h2>
             <ul className="rowlist mt-l">
               {topics.map((t) => (
                 <li key={t.slug}><Link href={`${path}/${t.slug}`} className="rowlink"><div><h3 className="h3">{t.name}</h3><p>{t.answer.split('. ')[0]}.</p></div><RowArrow /></Link></li>

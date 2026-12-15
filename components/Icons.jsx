@@ -2,7 +2,7 @@ export const Arrow = ({ size = 16, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke={color} strokeWidth="1.5" /></svg>
 );
 export const RowArrow = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#A07A3F" strokeWidth="1.5" /></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9A04E" strokeWidth="1.5" /></svg>
 );
 export const Check = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8.5l3 3 7-7" stroke="#7A5A2A" strokeWidth="1.6" /></svg>
@@ -18,4 +18,14 @@ export const Chat = () => (
 );
 export const Monogram = ({ size = 40 }) => (
   <svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="38" height="38" fill="none" stroke="currentColor" strokeWidth="1.5" /><text x="20" y="26" textAnchor="middle" fontFamily="var(--font-serif)" fontSize="17" fill="currentColor">LG</text></svg>
+);
+export const Search = ({ size = 20 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" fill="none"><circle cx="11" cy="11" r="6.5" stroke="currentColor" strokeWidth="1.6" /><path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
+);
+export const Tick = ({ size = 14 }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+);
+export const Seal = ({ size = 46, src = '/brand/seal-96.webp', alt = '' }) => (
+  // eslint-disable-next-line @next/next/no-img-element
+  <img src={src} width={size} height={size} alt={alt} decoding="async" />
 );

@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = { title: { absolute: 'Page not found | Legal Group' }, robots: { index: false } };
+export const metadata = { title: { absolute: 'Page not found | Legal Justice Group' }, robots: { index: false } };
 
 export default function NotFound() {
   return (

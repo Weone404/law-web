@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { FIRM, addressLines, phoneDisplay, phoneE164 } from '@/lib/firm';
 import { AREAS } from '@/lib/content/practice';
 import { CONTENT_UPDATED, formatDate } from '@/lib/site';
+import { Seal } from './Icons';
 
 export default function Footer() {
   const tel = phoneE164();
@@ -10,9 +11,9 @@ export default function Footer() {
     <footer className="footer">
       <div className="wrap footer-grid">
         <div>
-          <p style={{ fontFamily: 'var(--font-serif)', fontSize: 26, color: 'var(--ivory)', marginBottom: 12 }}>Legal Group</p>
-          <address style={{ fontStyle: 'normal' }}>
-            {addr.length ? addr.map((l) => <span key={l} style={{ display: 'block' }}>{l}</span>) : <span style={{ display: 'block' }}>{FIRM.city}, India</span>}
+          <div className="footer-brand"><Seal size={64} src="/brand/seal-192.webp" /><p>Legal Justice Group<small>Law · Rights · Justice</small></p></div>
+          <address style={{ fontStyle: 'normal', marginTop: 18 }}>
+            {addr.length ? addr.map((l) => <span key={l} style={{ display: 'block' }}>{l}</span>) : null}
             {tel && <a href={`tel:${tel}`} style={{ display: 'block' }}>{phoneDisplay()}</a>}
             {FIRM.email && <a href={`mailto:${FIRM.email}`} style={{ display: 'block' }}>{FIRM.email}</a>}
             {FIRM.hours && <span style={{ display: 'block' }}>{FIRM.hours}</span>}
@@ -34,11 +35,11 @@ export default function Footer() {
         </nav>
         <div>
           <h2>Disclaimer</h2>
-          <p>The Bar Council of India does not permit advocates to solicit work or advertise. This website gives information about Legal Group and Indian law only. Nothing here is legal advice or creates an advocate–client relationship. <Link href="/disclaimer" style={{ textDecoration: 'underline' }}>Full disclaimer</Link></p>
+          <p>The Bar Council of India does not permit advocates to solicit work or advertise. This website gives information about Legal Justice Group and Indian law only. Nothing here is legal advice or creates an advocate–client relationship. <Link href="/disclaimer" style={{ textDecoration: 'underline', color: 'var(--gold-light)' }}>Full disclaimer</Link></p>
         </div>
       </div>
       <div className="wrap footer-base">
-        <span>© {new Date(`${CONTENT_UPDATED}T00:00:00Z`).getUTCFullYear()} Legal Group · Content last reviewed {formatDate(CONTENT_UPDATED)}</span>
+        <span>© {new Date(`${CONTENT_UPDATED}T00:00:00Z`).getUTCFullYear()} Legal Justice Group · Content last reviewed {formatDate(CONTENT_UPDATED)}</span>
         <span><Link href="/privacy-policy">Privacy</Link> · <Link href="/terms-of-use">Terms</Link> · <Link href="/disclaimer">Disclaimer</Link></span>
       </div>
     </footer>

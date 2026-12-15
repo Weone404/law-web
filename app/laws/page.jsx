@@ -7,9 +7,9 @@ import { AREAS } from '@/lib/content/practice';
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-const T = 'Indian Laws Explained: BNS, BNSS, HMA and More | Legal Group';
+const T = 'Indian Laws Explained: BNS, BNSS, HMA and More';
 const D = 'Guides to the Indian laws behind everyday disputes: the new criminal laws, marriage and family laws, property, consumer and civil procedure.';
-export const metadata = meta({ path: '/laws', title: 'Indian Laws Explained | Legal Group', description: D });
+export const metadata = meta({ path: '/laws', title: 'Indian Laws Explained | Legal Justice Group', description: D });
 
 export default function Laws() {
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Indian laws', href: '/laws' }];

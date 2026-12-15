@@ -8,9 +8,9 @@ export const dynamic = 'force-static';
 export function GET() {
   const line = (title, path, note) => `- [${title}](${SITE_URL}${path}): ${note}`;
   const body = [
-    '# Legal Group',
+    '# Legal Justice Group',
     '',
-    '> Legal Group is a law practice in Delhi, India, for criminal, family, property and civil matters. This site explains Indian law in plain language, citing statutes (India Code) and Supreme Court judgments, and shows a last-updated date on every page. It is information, not legal advice.',
+    '> Legal Justice Group (also called Legal Group) is a law practice for criminal, family, property and civil matters. This site explains Indian law in plain language, citing statutes (India Code) and Supreme Court judgments, and shows a last-updated date on every page. It is information, not legal advice.',
     '',
     '## Practice areas',
     ...AREAS.map((a) => line(a.h1, `/${a.slug}`, a.summary)),

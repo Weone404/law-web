@@ -6,8 +6,8 @@ import { CheckList } from '@/components/templates/Bits';
 import { meta } from '@/lib/seo';
 import { breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-const T = 'About Legal Group | Law Practice in Delhi';
-const D = 'About Legal Group, a Delhi law practice for criminal, family, property and civil matters: how we work and how our guides are written.';
+const T = 'About Legal Justice Group | Advocates and Law Practice';
+const D = 'About Legal Justice Group, a law practice for criminal, family, property and civil matters: how we work and how our legal guides are written.';
 export const metadata = meta({ path: '/about', title: T, description: D });
 
 export default function About() {
@@ -17,8 +17,8 @@ export default function About() {
       <JsonLd data={graph(webPageNode({ path: '/about', name: T, description: D, type: 'AboutPage' }), breadcrumbNode(crumbs))} />
       <header className="page-head"><div className="wrap">
         <Breadcrumbs items={crumbs} />
-        <h1 className="h1-page">About Legal Group</h1>
-        <p className="answer">Legal Group is a law practice in Delhi handling criminal, family, property and civil matters. This website exists to explain the law clearly and to let people ask an advocate to review their papers.</p>
+        <h1 className="h1-page">About Legal Justice Group</h1>
+        <p className="answer">Legal Justice Group (Legal Group) is a law practice handling criminal, family, property and civil matters. This website exists to explain the law clearly and to let people ask an advocate to review their papers.</p>
       </div></header>
       <div className="wrap article">
         <div className="prose">
@@ -27,7 +27,7 @@ export default function About() {
           <h2>How are the guides written?</h2>
           <p>Each guide and law summary cites the statute or Supreme Court judgment it relies on, links to the official text on India Code where possible, and shows the date it was last updated. When the law changes, as it did on 1 July 2024 with the new criminal laws, the pages are revised.</p>
           <h2>What this website does not do</h2>
-          <p>In line with Bar Council of India rules, this website does not advertise, compare Legal Group with other advocates, publish client testimonials or claim results. It gives information about the firm and about Indian law.</p>
+          <p>In line with Bar Council of India rules, this website does not advertise, compare Legal Justice Group with other advocates, publish client testimonials or claim results. It gives information about the firm and about Indian law.</p>
           <p><Link href="/contact#enquiry" className="btn btn-primary">Request a document review<Arrow /></Link></p>
         </div>
       </div>
