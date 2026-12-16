@@ -40,9 +40,9 @@ export default async function TopicPage({ params }) {
   return (
     <>
       <JsonLd data={graph(
-        webPageNode({ path, name: t.metaTitle, description: t.metaDescription, reviewed: true }),
+        webPageNode({ path, name: t.metaTitle, description: t.metaDescription, reviewed: true, updated: t.updated }),
         serviceNode({ path, name: t.h1, description: t.answer, area: a.name }),
-        articleNode({ path, headline: t.h1, description: t.metaDescription }),
+        articleNode({ path, headline: t.h1, description: t.metaDescription, published: t.updated, modified: t.updated }),
         breadcrumbNode(crumbs), faqNode(path, t.faqs),
       )} />
       <header className="page-head">
@@ -51,7 +51,7 @@ export default async function TopicPage({ params }) {
           <h1 className="h1-page">{t.h1}</h1>
           <p className="answer">{t.answer}</p>
           <Assure />
-          <MetaLine />
+          <MetaLine updated={t.updated} />
         </div>
       </header>
 

@@ -4,17 +4,17 @@ import { LAWS } from '@/lib/content/laws';
 import { hasProfiles } from '@/lib/advocates';
 import { CONTENT_UPDATED, SITE_URL } from '@/lib/site';
 
-// Only indexable pages. lastModified = the date the content set was last reviewed.
+// Only indexable pages. lastModified = the page's own "updated" date, else the date the content set was last reviewed.
+const day = (d) => new Date(`${d || CONTENT_UPDATED}T00:00:00+05:30`);
 export default function sitemap() {
-  const at = new Date(`${CONTENT_UPDATED}T00:00:00+05:30`);
-  const paths = [
-    '/', '/practice-areas', '/guides', '/laws', '/about', '/contact',
-    ...(hasProfiles() ? ['/advocates'] : []),
-    ...AREAS.map((a) => `/${a.slug}`),
-    ...TOPICS.map((t) => `/${t.area}/${t.slug}`),
-    ...GUIDES.map((g) => `/guides/${g.slug}`),
-    ...LAWS.map((l) => `/laws/${l.slug}`),
-    '/disclaimer', '/privacy-policy', '/terms-of-use',
+  const pages = [
+    ...['/', '/practice-areas', '/guides', '/laws', '/about', '/contact'].map((p) => [p]),
+    ...(hasProfiles() ? [['/advocates']] : []),
+    ...AREAS.map((a) => [`/${a.slug}`, a.updated]),
+    ...TOPICS.map((t) => [`/${t.area}/${t.slug}`, t.updated]),
+    ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated]),
+    ...LAWS.map((l) => [`/laws/${l.slug}`, l.updated]),
+    ...['/disclaimer', '/privacy-policy', '/terms-of-use'].map((p) => [p]),
   ];
-  return paths.map((p) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: at }));
+  return pages.map(([p, d]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: day(d) }));
 }

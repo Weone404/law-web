@@ -36,7 +36,7 @@ export default async function GuidePage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: g.metaTitle, description: g.metaDescription, reviewed: true }), articleNode({ path, headline: g.title, description: g.metaDescription }), breadcrumbNode(crumbs))} />
+      <JsonLd data={graph(webPageNode({ path, name: g.metaTitle, description: g.metaDescription, reviewed: true, updated: g.updated }), articleNode({ path, headline: g.title, description: g.metaDescription, published: g.updated, modified: g.updated }), breadcrumbNode(crumbs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
@@ -44,7 +44,7 @@ export default async function GuidePage({ params }) {
           <h1 className="h1-page" style={{ marginTop: 16 }}>{g.title}</h1>
           <p className="answer">{g.answer}</p>
           <Assure />
-          <MetaLine />
+          <MetaLine updated={g.updated} />
         </div>
       </header>
       <div className="wrap article">

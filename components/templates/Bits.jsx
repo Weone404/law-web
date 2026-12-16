@@ -3,11 +3,11 @@ import { CONTENT_UPDATED, formatDate } from '@/lib/site';
 import { reviewer } from '@/lib/firm';
 import { Arrow, Check, Cross } from '../Icons';
 
-export function MetaLine() {
+export function MetaLine({ updated = CONTENT_UPDATED }) {
   const lead = reviewer();
   return (
     <p className="meta-line">
-      <span>Last updated <time dateTime={CONTENT_UPDATED}>{formatDate(CONTENT_UPDATED)}</time></span>
+      <span>Last updated <time dateTime={updated}>{formatDate(updated)}</time></span>
       {lead ? <span>Reviewed by <Link href="/advocates">{lead.name}</Link></span> : <span>By Legal Justice Group</span>}
     </p>
   );
