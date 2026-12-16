@@ -2,7 +2,7 @@ export const Arrow = ({ size = 16, color = 'currentColor' }) => (
   <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke={color} strokeWidth="1.5" /></svg>
 );
 export const RowArrow = () => (
-  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="#C9A04E" strokeWidth="1.5" /></svg>
+  <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" fill="none"><path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" strokeWidth="1.6" /></svg>
 );
 export const Check = () => (
   <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" fill="none"><path d="M3 8.5l3 3 7-7" stroke="currentColor" strokeWidth="2" /></svg>
