@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import { RowArrow } from '@/components/Icons';
-import { CtaCard, LawTable, MetaLine, Sources, Tldr, Toc } from '@/components/templates/Bits';
+import { Assure, CtaCard, LawTable, MetaLine, Sources, Tldr, Toc } from '@/components/templates/Bits';
 import { GUIDES, guideBySlug } from '@/lib/content/guides';
 import { areaBySlug, topicBy } from '@/lib/content/practice';
 import { lawBySlug } from '@/lib/content/laws';
@@ -43,22 +43,24 @@ export default async function GuidePage({ params }) {
           <p className="eyebrow" style={{ marginTop: 24 }}>{area.name}</p>
           <h1 className="h1-page" style={{ marginTop: 16 }}>{g.title}</h1>
           <p className="answer">{g.answer}</p>
+          <Assure />
           <MetaLine />
         </div>
       </header>
       <div className="wrap article">
         <article className="prose">
           <Tldr items={g.tldr} />
-          {g.sections.map((s) => (
-            <section key={s.h2} aria-labelledby={id(s.h2)}>
+          {g.sections.map((s, n) => (
+            <section key={s.h2} aria-labelledby={id(s.h2)} className="g-sec">
+              <p className="g-n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</p>
               <h2 id={id(s.h2)}>{s.h2}</h2>
-              <p style={{ marginTop: 16 }}>{s.answer}</p>
+              <p className="key-answer">{s.answer}</p>
               {s.body.map((b) => <p key={b.slice(0, 30)} style={{ marginTop: 16 }}>{b}</p>)}
             </section>
           ))}
           {g.table && <LawTable caption={g.table.caption} head={g.table.head.filter(Boolean).length === g.table.head.length ? g.table.head : ['Point', ...g.table.head.slice(1)]} rows={g.table.rows} />}
           <Sources items={g.sources} />
-          <p className="small muted">This guide explains the law in general terms. It is not legal advice for your situation.</p>
+          <p className="note-soft">This guide explains the law in general terms. It is not legal advice for your situation.</p>
         </article>
         <aside className="aside-sticky stack-l">
           <CtaCard advocate={advocateFor(g.related.topics[0]?.[0] || g.area, g.related.topics[0]?.[1] || null)} matter={MATTER[g.area]} />

@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { RowArrow } from '@/components/Icons';
-import { CheckList, CtaCard, LawTable, MetaLine, Sources, Tldr, Toc } from '@/components/templates/Bits';
+import { Assure, CheckList, CtaCard, LawTable, MetaLine, Sources, Tldr, Toc } from '@/components/templates/Bits';
 import { TOPICS, areaBySlug, topicBy, topicsOf } from '@/lib/content/practice';
 import { guideBySlug } from '@/lib/content/guides';
 import { lawBySlug } from '@/lib/content/laws';
@@ -50,11 +50,7 @@ export default async function TopicPage({ params }) {
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page">{t.h1}</h1>
           <p className="answer">{t.answer}</p>
-          <ul className="assure" aria-label="How we work">
-            <li><span className="assure-i" aria-hidden="true">01</span><span><strong>Confidential</strong>What you share stays between you and the advocate.</span></li>
-            <li><span className="assure-i" aria-hidden="true">02</span><span><strong>Options in writing</strong>Your choices, the likely timeline and fees, set out clearly.</span></li>
-            <li><span className="assure-i" aria-hidden="true">03</span><span><strong>No obligation</strong>You decide whether to go ahead.</span></li>
-          </ul>
+          <Assure />
           <MetaLine />
         </div>
       </header>

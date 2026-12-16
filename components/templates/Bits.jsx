@@ -60,3 +60,13 @@ export function Sources({ items }) {
     </section>
   );
 }
+
+export function Assure() {
+  return (
+    <ul className="assure" aria-label="How we work">
+      <li><span className="assure-i" aria-hidden="true">01</span><span><strong>Confidential</strong>What you share stays between you and the advocate.</span></li>
+      <li><span className="assure-i" aria-hidden="true">02</span><span><strong>Options in writing</strong>Your choices, the likely timeline and fees, set out clearly.</span></li>
+      <li><span className="assure-i" aria-hidden="true">03</span><span><strong>No obligation</strong>You decide whether to go ahead.</span></li>
+    </ul>
+  );
+}
