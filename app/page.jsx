@@ -3,7 +3,7 @@ import EnquiryForm from '@/components/EnquiryForm';
 import HeroLead from '@/components/HeroLead';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
-import { Arrow, Seal } from '@/components/Icons';
+import { Arrow } from '@/components/Icons';
 import { AREAS, TOPICS } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
 import { LAWS } from '@/lib/content/laws';
@@ -66,7 +66,13 @@ export default function Home() {
   const seniors = FIRM.advocates.filter((a) => a.title === 'Senior Advocate').map((a) => a.name.replace(/^Senior Advocate /, ''));
   const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const n = FIRM.advocates.length;
-  const lede = `Legal Justice Group is a group of ${words[n] || n} advocates${seniors.length ? `, including Senior Advocate${seniors.length > 1 ? 's' : ''} ${seniors.join(' and ')}` : ''}, for criminal, family, property and civil matters. We read your papers, explain your options in plain language and act for you in court.`;
+  const lede = (
+    <>
+      Legal Justice Group is a group of <strong>{words[n] || n} advocates</strong>
+      {seniors.length ? <>, including <strong>Senior Advocate{seniors.length > 1 ? 's' : ''} {seniors.join(' and ')}</strong></> : null}
+      , for <strong>criminal, family, property and civil</strong> matters. We read your papers, explain your options in <strong>plain language</strong> and act for you in court.
+    </>
+  );
   const faqs = homeFaqs();
   const featured = ['bail-vs-anticipatory-bail', 'mutual-consent-divorce-process-delhi', 'how-to-file-an-fir-in-delhi'].map((s) => GUIDES.find((g) => g.slug === s));
   const advocates = advocatesWithMatters();
@@ -75,13 +81,10 @@ export default function Home() {
     <>
       <JsonLd data={graph(webPageNode({ path: '/', name: TITLE, description: DESC }), personNodes(), faqNode('/', faqs))} />
 
-      <section className="hero grain" aria-label="Introduction">
+      <section className="hero" aria-label="Introduction">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <div className="hero-emblem">
-              <span className="sealwrap"><Seal size={64} src="/brand/seal-192.webp" /><span className="sheen" /></span>
-              <p className="eyebrow">Law · Rights · Justice</p>
-            </div>
+            <p className="eyebrow">Law · Rights · Justice</p>
             <HeroLead items={finderItems()} lede={lede} />
           </div>
           <div className="hero-side" id="enquiry">
@@ -122,7 +125,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section band-navy grain" aria-labelledby="how-h">
+      <section className="section band-warm" aria-labelledby="how-h">
         <div className="wrap">
           <div data-reveal><p className="eyebrow">How it works</p><h2 id="how-h" className="h2 mt" style={{ maxWidth: '20ch' }}>Three steps, and you stay in control</h2></div>
           <ol className="steps steps-3 mt-xl">
@@ -131,10 +134,10 @@ export default function Home() {
               ['An advocate reads your papers', 'We check deadlines, the court involved and the remedies open to you.'],
               ['You decide, in writing', 'You get the options, likely timeline and fees. There is no obligation to go ahead.'],
             ].map(([h, p], k) => (
-              <li key={h} className="step-card" data-reveal style={{ '--d': k }}><p className="step-n foil" aria-hidden="true">0{k + 1}</p><h3>{h}</h3><p>{p}</p></li>
+              <li key={h} className="step-card" data-reveal style={{ '--d': k }}><p className="step-n" aria-hidden="true">0{k + 1}</p><h3>{h}</h3><p>{p}</p></li>
             ))}
           </ol>
-          <div className="actions mt-xl" data-reveal><Link href="#enquiry" className="btn btn-gold">Start with step one<Arrow /></Link></div>
+          <div className="actions mt-xl" data-reveal><Link href="#enquiry" className="btn btn-outline">Start with step one<Arrow /></Link></div>
         </div>
       </section>
 
@@ -163,8 +166,6 @@ export default function Home() {
         </section>
       )}
 
-      <div className="divider" aria-hidden="true"><Seal size={34} src="/brand/seal-96.webp" /></div>
-
       <section className="section" aria-labelledby="guides-h">
         <div className="wrap">
           <div className="sec-head" data-reveal>
@@ -173,7 +174,7 @@ export default function Home() {
           </div>
           <div className="tiles tiles-guides mt-l">
             {featured.map((g, i) => (
-              <Link key={g.slug} href={`/guides/${g.slug}`} className={`tile${i === 0 ? ' tile-feature grain' : ''}`} data-reveal style={{ '--d': i }}>
+              <Link key={g.slug} href={`/guides/${g.slug}`} className={`tile${i === 0 ? ' tile-feature' : ''}`} data-reveal style={{ '--d': i }}>
                 <p className="tag">{AREAS.find((a) => a.slug === g.area).name}</p>
                 <div><h3 className="h3">{g.title}</h3><p className="small mt-s muted">{g.answer.split('. ')[0]}.</p><p className="go mt">Read the guide <Arrow size={14} /></p></div>
               </Link>
@@ -191,7 +192,7 @@ export default function Home() {
 
       <section className="section" aria-labelledby="cta-h">
         <div className="wrap">
-          <div className="cta-band grain" data-reveal>
+          <div className="cta-band" data-reveal>
             <div><h2 id="cta-h" className="h2">Not sure where your matter fits?</h2><p>Send it anyway. An advocate will read it and tell you which law applies, which court hears it and what your options are.</p></div>
             <Link href="#enquiry" className="btn btn-gold">Ask an advocate<Arrow /></Link>
           </div>

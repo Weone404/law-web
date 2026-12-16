@@ -8,16 +8,23 @@ import { Search } from './Icons';
 // Rotating headline + "What do you need help with?" search + popular matters.
 // Screen readers and search engines get one complete headline; the rotating word is decorative.
 export const ROTATION = [
-  { word: 'Bail', matter: 'Criminal', href: '/criminal-law/bail' },
-  { word: 'Divorce', matter: 'Family', href: '/family-law/divorce' },
-  { word: 'Cheque bounce', matter: 'Criminal', href: '/criminal-law/cheque-bounce' },
-  { word: 'Property disputes', matter: 'Property', href: '/property-law/property-disputes' },
-  { word: 'Anticipatory bail', matter: 'Criminal', href: '/criminal-law/anticipatory-bail' },
-  { word: 'Child custody', matter: 'Family', href: '/family-law/child-custody' },
-  { word: 'Domestic violence', matter: 'Family', href: '/family-law/domestic-violence' },
-  { word: 'Consumer cases', matter: 'Civil', href: '/civil-law/consumer-complaints' },
-  { word: 'FIR quashing', matter: 'Criminal', href: '/criminal-law/quashing-of-fir' },
-  { word: 'Legal notices', matter: 'Civil', href: '/civil-law/legal-notice' },
+  { word: 'criminal matters', chip: 'Bail', matter: 'Criminal', href: '/criminal-law/bail' },
+  { word: 'bail', chip: 'Bail', matter: 'Criminal', href: '/criminal-law/bail' },
+  { word: 'divorce', chip: 'Divorce', matter: 'Family', href: '/family-law/divorce' },
+  { word: 'cheque bounce', chip: 'Cheque bounce', matter: 'Criminal', href: '/criminal-law/cheque-bounce' },
+  { word: 'property disputes', chip: 'Property disputes', matter: 'Property', href: '/property-law/property-disputes' },
+  { word: 'anticipatory bail', chip: 'Anticipatory bail', matter: 'Criminal', href: '/criminal-law/anticipatory-bail' },
+  { word: 'child custody', chip: 'Child custody', matter: 'Family', href: '/family-law/child-custody' },
+  { word: 'family matters', chip: 'Divorce', matter: 'Family', href: '/family-law' },
+  { word: 'consumer cases', chip: 'Consumer cases', matter: 'Civil', href: '/civil-law/consumer-complaints' },
+  { word: 'civil matters', chip: 'Legal notices', matter: 'Civil', href: '/civil-law' },
+];
+const POPULAR = [
+  { label: 'Bail', href: '/criminal-law/bail' },
+  { label: 'Divorce', href: '/family-law/divorce' },
+  { label: 'Cheque bounce', href: '/criminal-law/cheque-bounce' },
+  { label: 'Property disputes', href: '/property-law/property-disputes' },
+  { label: 'Child custody', href: '/family-law/child-custody' },
 ];
 
 const norm = (s) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9 ]/g, ' ');
@@ -80,7 +87,7 @@ export default function HeroLead({ items, lede }) {
         <span className="sr-only">Clear counsel for criminal, family, property and civil matters</span>
         <span aria-hidden="true">
           Clear counsel for
-          <span className="rot">
+          <span className="rot block">
             {ROTATION.map((r, k) => (
               <span key={r.word} className={`rot-word${k === i ? ' on' : k === prev ? ' off' : ''}`}>{r.word}.</span>
             ))}
@@ -94,7 +101,7 @@ export default function HeroLead({ items, lede }) {
           <Search />
           <label htmlFor={`${listId}-in`} className="sr-only">What do you need help with?</label>
           <input
-            id={`${listId}-in`} type="search" autoComplete="off" placeholder="Search: bail, divorce, property…"
+            id={`${listId}-in`} type="search" autoComplete="off" placeholder="Search a matter: bail, divorce, property…"
             role="combobox" aria-expanded={open && q.length > 0} aria-controls={`${listId}-list`} aria-autocomplete="list"
             aria-activedescendant={open && results[sel] ? `${listId}-o${sel}` : undefined}
             value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); setSel(0); }} onFocus={() => setOpen(true)} onKeyDown={onKey}
@@ -113,10 +120,10 @@ export default function HeroLead({ items, lede }) {
         )}
       </div>
 
-      <div className="chips" aria-label="Popular matters">
-        <span className="chips-label">Popular:</span>
-        {ROTATION.slice(0, 5).map((r, k) => (
-          <Link key={r.href} href={r.href} className={`chip${k === i ? ' is-on' : ''}`}>{r.word}</Link>
+      <div className="chips" aria-label="Most asked matters">
+        <span className="chips-label">Most asked</span>
+        {POPULAR.map((r) => (
+          <Link key={r.href} href={r.href} className={`chip${ROTATION[i].chip === r.label ? ' is-on' : ''}`}>{r.label}</Link>
         ))}
       </div>
     </>
