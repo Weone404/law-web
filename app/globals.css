@@ -2,6 +2,7 @@
    60% gallery white · 30% ink black · 10% champagne (lines and one keyword only).
    Bodoni Moda for headings, Jost for reading and labels. Square corners, hairline rules, no dark bands. */
 :root {
+  --red: #9B1B30; --red-deep: #7A1426; --red-tint: #FBF1F2;
   --white: #FFFFFF;
   --warm: #F6F5F2;
   --warm-2: #EFEDE8;
@@ -511,3 +512,39 @@ tbody th { color: var(--ch-ink); font-size: 14px; letter-spacing: .04em; font-we
 }
 .rot { height: 1.26em; margin-bottom: -.14em; }
 .rot-word { padding-bottom: .22em; }
+
+/* ── Crimson accent: attention and emotion points, used sparingly ── */
+/* Calls to action */
+.btn-primary, .btn-gold { background-color: var(--red); border-color: var(--red); color: var(--white); --fill: var(--red-deep); }
+@media (hover: hover) { .btn-primary:hover, .btn-gold:hover { border-color: var(--red-deep); box-shadow: 0 12px 26px -14px rgba(155,27,48,.7); } }
+.btn-primary:active, .btn-gold:active { border-color: var(--red-deep); }
+.mbar a.primary { background: var(--red); }
+/* Navigation: active and hover underline */
+.nav a::after { background: var(--red); height: 2px; }
+/* Links that lead somewhere: arrows, "view all", "read the guide" */
+.rowlink svg { color: var(--red); }
+.rowlink:hover h3 { color: var(--red); }
+.svc li a svg { color: var(--red); }
+.svc li a:hover { color: var(--red); }
+.link-u, .svc .more, .tile .go { color: var(--red); border-bottom-color: rgba(155,27,48,.45); }
+.link-u:hover { color: var(--red-deep); border-bottom-color: var(--red); }
+/* Numbers that mark a journey */
+.num, .svc-n, .g-n { color: var(--red); }
+.g-n::after { background: var(--red); opacity: .5; }
+.steps.path .step:first-child .step-n { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 10px 22px -12px rgba(155,27,48,.75); }
+.step-card .step-n { color: var(--red); }
+/* Emphasised words */
+em.kw-serif, .kw-serif { color: var(--red); }
+/* Things that need a reader's attention */
+.tldr h2 { color: var(--red); }
+.inc-yes .inc-k { color: var(--red); }
+.enq { border-top-color: var(--red); }
+.enq-kicker { color: var(--red); }
+.mchips input:checked + span::before { border-color: #F1C9CF; }
+.chip.is-on { border-bottom-color: var(--red); }
+.toc-glass { box-shadow: 0 10px 24px -16px rgba(12, 12, 13, .35), inset 0 1px 0 #fff, inset 2px 0 0 var(--red); }
+.finder-list li.finder-glass { box-shadow: 0 10px 24px -16px rgba(12,12,13,.4), inset 0 1px 0 #fff, inset 2px 0 0 var(--red); }
+:focus-visible, .btn:focus-visible, .chip:focus-visible { outline-color: var(--red); }
+.svc p.svc-n { color: var(--red); }
+.aside-sticky .card-elev { border-top-color: var(--red); }
+.aside-sticky .card-elev .tag:first-child, .aside-sticky .card-elev > .tag { color: var(--red); }
