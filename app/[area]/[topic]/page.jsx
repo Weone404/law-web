@@ -50,6 +50,11 @@ export default async function TopicPage({ params }) {
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page">{t.h1}</h1>
           <p className="answer">{t.answer}</p>
+          <ul className="assure" aria-label="How we work">
+            <li><span className="assure-i" aria-hidden="true">01</span><span><strong>Confidential</strong>What you share stays between you and the advocate.</span></li>
+            <li><span className="assure-i" aria-hidden="true">02</span><span><strong>Options in writing</strong>Your choices, the likely timeline and fees, set out clearly.</span></li>
+            <li><span className="assure-i" aria-hidden="true">03</span><span><strong>No obligation</strong>You decide whether to go ahead.</span></li>
+          </ul>
           <MetaLine />
         </div>
       </header>
@@ -66,21 +71,21 @@ export default async function TopicPage({ params }) {
           <LawTable caption={`Key provisions: ${t.name.toLowerCase()}`} rows={t.lawTable} />
 
           <h2 id="process">How does the process work?</h2>
-          <ol className="steps steps-light" style={{ paddingLeft: 0 }}>
+          <ol className="steps steps-light path" style={{ paddingLeft: 0 }}>
             {t.steps.map((s, i) => <li key={s.title} className="step"><p className="step-n" aria-hidden="true">{i + 1}</p><h3>{s.title}</h3><p>{s.text}</p></li>)}
           </ol>
 
           <h2 id="scope">What is included, and what is not?</h2>
           <div className="inc-grid">
-            <div><h3>Included</h3><div className="mt-s"><CheckList items={t.included} /></div></div>
-            <div><h3>Not included</h3><div className="mt-s"><CheckList items={t.notIncluded} negative /></div></div>
+            <div className="inc inc-yes"><p className="inc-k">Your advocate handles</p><h3>Included</h3><CheckList items={t.included} /></div>
+            <div className="inc inc-no"><p className="inc-k">Outside this matter</p><h3>Not included</h3><CheckList items={t.notIncluded} negative /></div>
           </div>
 
           <h2 id="time">How long does it take?</h2>
-          <p>{t.timeline}</p>
+          <p className="callout">{t.timeline}</p>
 
           <h2 id="documents">Which documents should you keep ready?</h2>
-          <CheckList items={t.documents} />
+          <div className="docs-card"><CheckList items={t.documents} /></div>
 
           <h2 id="faq">Questions people ask</h2>
           <Faq items={t.faqs} openFirst={false} />
