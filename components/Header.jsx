@@ -15,10 +15,12 @@ export default function Header({ phoneHref, phoneLabel }) {
 
   useEffect(() => { setOpen(false); }, [path]);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
+    let raf = 0;
+    const check = () => { raf = 0; setScrolled(window.scrollY > 24); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(check); };
+    check();
     window.addEventListener('scroll', on, { passive: true });
-    return () => window.removeEventListener('scroll', on);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); };
   }, []);
   useEffect(() => {
     if (!open) return undefined;

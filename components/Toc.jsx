@@ -12,7 +12,9 @@ export default function Toc({ items }) {
   useEffect(() => {
     const els = items.map(([id]) => document.getElementById(id)).filter(Boolean);
     if (!els.length) return undefined;
-    const onScroll = () => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
       if (Date.now() < lock.current) return;
       const line = window.innerHeight * 0.3;
       let cur = els[0].id;
@@ -20,10 +22,11 @@ export default function Toc({ items }) {
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = els[els.length - 1].id;
       setActive(cur);
     };
-    onScroll();
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
-    return () => { window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll); };
   }, [items]);
 
   useEffect(() => {
