@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
-import { Arrow, Tick } from './Icons';
+import { Arrow } from './Icons';
 
 const MATTERS = ['Criminal', 'Family', 'Property', 'Civil', 'Other'];
 
@@ -17,7 +17,7 @@ const cleanPhone = (v) => {
 const nameError = (v) => (v.trim().length < 2 ? 'Please enter your full name.' : '');
 const phoneError = (v) => (v.length !== 10 ? 'Enter a 10-digit mobile number.' : !/^[6-9]/.test(v) ? 'Indian mobile numbers start with 6, 7, 8 or 9.' : '');
 
-// variant="glass": the navy hero card. compact: no message box.
+// variant="glass": the hero panel (h2 title, trust line). compact: no message box.
 export default function EnquiryForm({ compact = false, variant = 'light', defaultMatter = '' }) {
   const [state, setState] = useState({ status: 'idle', message: '' });
   const [matter, setMatter] = useState(defaultMatter);
@@ -71,8 +71,9 @@ export default function EnquiryForm({ compact = false, variant = 'light', defaul
   return (
     <form className="form" onSubmit={onSubmit} aria-describedby="enquiry-note">
       <div>
-        <Title className={glass ? 'enq-title' : 'h3'} style={glass ? undefined : { fontSize: 26 }}>Ask an advocate to review your matter</Title>
-        <p id="enquiry-note" className={glass ? 'enq-note' : 'small muted mt-s'}>A reply with your options, likely timeline and fees. No obligation. Please don’t share confidential details here.</p>
+        <p className="enq-kicker">Confidential review</p>
+        <Title className="enq-title">Ask an advocate to review your matter</Title>
+        <p id="enquiry-note" className="enq-note">Your options, the likely timeline and fees, in writing. <strong>No obligation.</strong></p>
       </div>
       <div className="form-row form-row-2">
         <label className="field"><span>Full name</span>
@@ -91,7 +92,7 @@ export default function EnquiryForm({ compact = false, variant = 'light', defaul
         </label>
       </div>
       <fieldset className="mchips">
-        <legend>Type of matter</legend>
+        <legend>Nature of matter</legend>
         <div className="row">
           {MATTERS.map((m) => (
             <label key={m}>
@@ -105,12 +106,10 @@ export default function EnquiryForm({ compact = false, variant = 'light', defaul
       {!compact && <label className="field"><span>In a few lines, what do you need help with? <span className="hint">(optional)</span></span><textarea name="message" maxLength={1000} /></label>}
       <div className="hp" aria-hidden="true"><label>Website<input name="website" type="text" tabIndex={-1} autoComplete="off" /></label></div>
       <label className="consent"><input name="consent" type="checkbox" required /><span>I agree that Legal Justice Group may use these details to reply to my enquiry, as set out in the <Link href="/privacy-policy">privacy notice</Link>.</span></label>
-      <button type="submit" className={`btn ${glass ? 'btn-gold' : 'btn-primary'}`} disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending…' : <>Send for review<Arrow /></>}</button>
+      <button type="submit" className="btn btn-primary" disabled={state.status === 'sending'}>{state.status === 'sending' ? 'Sending…' : <>Send for review<Arrow /></>}</button>
       <div role="status" aria-live="polite">{state.message && <p className={`form-status ${state.status === 'ok' ? 'ok' : 'err'}`}>{state.message}</p>}</div>
       {glass && (
-        <p className="trust" style={{ marginTop: -4 }}>
-          <span><Tick />No obligation</span><span><Tick />Reply on your number</span><span><Tick />Used only to reply</span>
-        </p>
+        <p className="trust" style={{ marginTop: -4 }}><span>Used only to reply.</span><span>Kept confidential.</span></p>
       )}
     </form>
   );
