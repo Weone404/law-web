@@ -1,5 +1,5 @@
 import './globals.css';
-import { Bodoni_Moda, Jost } from 'next/font/google';
+import { Inter, Source_Serif_4 } from 'next/font/google';
 import Header from '@/components/Header';
 import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
@@ -10,8 +10,8 @@ import { SITE_URL } from '@/lib/site';
 import { phoneDisplay, phoneE164, whatsappUrl } from '@/lib/firm';
 import { graph, siteGraph } from '@/lib/schema';
 
-const serif = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], weight: ['400', '500'], variable: '--font-bodoni', display: 'swap' });
-const sans = Jost({ subsets: ['latin'], weight: ['300', '400', '500'], variable: '--font-jost', display: 'swap' });
+const serif = Source_Serif_4({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-serif-face', display: 'swap' });
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans-face', display: 'swap' });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
