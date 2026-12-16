@@ -29,6 +29,7 @@ export default function Footer() {
             <li><Link href="/about">About</Link></li>
             <li><Link href="/advocates">Advocates</Link></li>
             <li><Link href="/guides">Legal guides</Link></li>
+            <li><Link href="/tools">Legal tools</Link></li>
             <li><Link href="/laws">Indian laws</Link></li>
             <li><Link href="/contact">Contact</Link></li>
           </ul>

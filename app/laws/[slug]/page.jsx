@@ -51,6 +51,7 @@ export default async function LawPage({ params }) {
             <div><dt>Short name</dt><dd>{l.short}</dd></div>
             <div><dt>Status</dt><dd>{l.status}</dd></div>
           </dl>
+          {l.tool && <p className="tool-callout"><Link href={l.tool[0]}>{l.tool[1]}</Link><span>Free tool</span></p>}
           <h2>Which sections matter most?</h2>
           <LawTable caption={`Key sections of the ${l.name}`} rows={l.sections} />
           <h2>What should you know in practice?</h2>

@@ -14,6 +14,7 @@ export default function sitemap() {
     ...TOPICS.map((t) => [`/${t.area}/${t.slug}`, t.updated]),
     ...GUIDES.map((g) => [`/guides/${g.slug}`, g.updated]),
     ...LAWS.map((l) => [`/laws/${l.slug}`, l.updated]),
+    ['/tools', '2026-12-16'], ['/tools/ipc-to-bns-converter', '2026-12-16'], ['/tools/cheque-bounce-deadline-calculator', '2026-12-16'],
     ...['/disclaimer', '/privacy-policy', '/terms-of-use'].map((p) => [p]),
   ];
   return pages.map(([p, d]) => ({ url: `${SITE_URL}${p === '/' ? '' : p}`, lastModified: day(d) }));
