@@ -3,11 +3,11 @@ import EnquiryForm from '@/components/EnquiryForm';
 import HeroLead from '@/components/HeroLead';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
-import { Arrow } from '@/components/Icons';
+import { Arrow, Chat, Phone } from '@/components/Icons';
 import { AREAS, TOPICS } from '@/lib/content/practice';
 import { GUIDES } from '@/lib/content/guides';
 import { LAWS } from '@/lib/content/laws';
-import { FIRM, firmCourts } from '@/lib/firm';
+import { FIRM, firmCourts, phoneE164, whatsappUrl } from '@/lib/firm';
 import { advocatesWithMatters } from '@/lib/advocates';
 import { meta } from '@/lib/seo';
 import { faqNode, graph, personNodes, webPageNode } from '@/lib/schema';
@@ -78,6 +78,13 @@ export default function Home() {
           <div className="hero-copy">
             <p className="eyebrow">Law · Rights · Justice</p>
             <HeroLead items={finderItems()} />
+            {(phoneE164() || whatsappUrl()) && (
+              <div className="talk">
+                <span className="talk-label">Prefer to talk?</span>
+                {phoneE164() && <a href={`tel:${phoneE164()}`} data-event="call_click"><Phone />Call the office</a>}
+                {whatsappUrl() && <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer" data-event="whatsapp_click"><Chat />Message on WhatsApp</a>}
+              </div>
+            )}
           </div>
           <div className="hero-side" id="enquiry">
             <div className="enq"><EnquiryForm compact variant="glass" /></div>
