@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Search } from './Icons';
 
 // Rotating headline + "What do you need help with?" search + popular matters.
@@ -38,6 +38,8 @@ export default function HeroLead({ items, lede }) {
   const router = useRouter();
   const listId = useId();
   const boxRef = useRef(null);
+  const listRef = useRef(null);
+  const [glass, setGlass] = useState(null);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -72,6 +74,15 @@ export default function HeroLead({ items, lede }) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 7);
   }, [q, items]);
+
+  const showList = open && q.trim().length > 0;
+  useLayoutEffect(() => {
+    const ul = listRef.current;
+    const a = ul && ul.querySelector(`#${CSS.escape(`${listId}-o${sel}`)}`);
+    if (!a) { setGlass(null); return; }
+    const li = a.parentElement; setGlass({ y: li.offsetTop, h: li.offsetHeight });
+    a.scrollIntoView({ block: 'nearest' });
+  }, [sel, results, showList, listId]);
 
   const onKey = (e) => {
     if (!results.length) return;
@@ -108,7 +119,10 @@ export default function HeroLead({ items, lede }) {
           />
         </div>
         {open && q.trim() && (
-          <ul className="finder-list" id={`${listId}-list`} role="listbox">
+          <ul className="finder-list" id={`${listId}-list`} role="listbox" ref={listRef}>
+            {results.length && glass ? (
+              <li className="finder-glass" role="presentation" aria-hidden="true" style={{ transform: `translateY(${glass.y}px)`, height: glass.h }} />
+            ) : null}
             {results.length ? results.map((r, k) => (
               <li key={r.href} role="presentation">
                 <Link id={`${listId}-o${k}`} role="option" aria-selected={k === sel} href={r.href} onMouseEnter={() => setSel(k)}>
