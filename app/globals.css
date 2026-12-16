@@ -751,3 +751,19 @@ h2[id^="a-"] a:hover { color: var(--red-deep); }
 .cc-today-mark b { top: auto; bottom: -2px; left: auto; right: 6px; }
 .cc-foot { margin-top: 18px; }
 @media (min-width: 1000px) { .cc-cal { position: sticky; top: 100px; } }
+.cc-tl.as-list .cc-track { height: 0; overflow: hidden; margin-top: 0; }
+.cc-tl.as-list .cc-track::before, .cc-tl.as-list .cc-today-mark { display: none; }
+.prose .cc-tl.as-list ol.cc-tl-list, .cc-tl.as-list .cc-tl-list { display: grid; list-style: none; padding: 0 0 0 6px; margin: 0; position: relative; }
+.cc-tl.as-list .cc-tl-list::before { content: ''; position: absolute; left: 12px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--ink), var(--ch), var(--red)); }
+.cc-tl.as-list .cc-tl-list li { display: grid; grid-template-columns: 14px 1fr auto; gap: 12px; align-items: center; padding: 8px 0; font-size: 14.5px; max-width: 560px; }
+.cc-tl.as-list .cc-tl-list i { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid var(--ch); position: relative; }
+.cc-tl.as-list .cc-tl-list .t-red i { border-color: var(--red); } .cc-tl.as-list .cc-tl-list .t-ink i { border-color: var(--ink); } .cc-tl.as-list .cc-tl-list .t-grey i { border-color: var(--line-2); }
+.cc-tl.as-list .cc-tl-list small { color: var(--muted); }
+
+/* Tables: row headings wrap like normal text, never cut off */
+tbody th { white-space: normal; text-transform: none; letter-spacing: 0; font-size: 15px; line-height: 1.5; overflow-wrap: anywhere; }
+table { table-layout: auto; }
+td { overflow-wrap: anywhere; }
+.table-wrap table th:first-child { min-width: 0; }
+@media (max-width: 600px) { th, td { padding: 10px 12px; font-size: 14.5px; } thead th { font-size: 11.5px; } }
+thead th { white-space: normal; letter-spacing: .1em; line-height: 1.4; }
