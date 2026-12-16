@@ -4,7 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs';
 import Faq from '@/components/Faq';
 import JsonLd from '@/components/JsonLd';
 import { RowArrow } from '@/components/Icons';
-import { CtaCard, LawTable, MetaLine, Sources } from '@/components/templates/Bits';
+import { Assure, CtaCard, LawTable, MetaLine, Sources } from '@/components/templates/Bits';
 import { LAWS, lawBySlug } from '@/lib/content/laws';
 import { topicBy } from '@/lib/content/practice';
 import { INDIA_CODE } from '@/lib/site';
@@ -41,23 +41,24 @@ export default async function LawPage({ params }) {
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page">{l.name}</h1>
           <p className="answer">{l.answer}</p>
+          <Assure />
           <MetaLine />
         </div>
       </header>
       <div className="wrap article">
         <article className="prose">
-          <dl className="facts">
+          <dl className="facts facts-card">
             <div><dt>Short name</dt><dd>{l.short}</dd></div>
             <div><dt>Status</dt><dd>{l.status}</dd></div>
           </dl>
           <h2>Which sections matter most?</h2>
           <LawTable caption={`Key sections of the ${l.name}`} rows={l.sections} />
           <h2>What should you know in practice?</h2>
-          {l.points.map((p) => <p key={p.slice(0, 30)}>{p}</p>)}
+          <ol className="points">{l.points.map((p) => <li key={p.slice(0, 30)}>{p}</li>)}</ol>
           <h2>Questions</h2>
           <Faq items={l.faqs} openFirst={false} />
           <Sources items={[[`${l.name} — full text on India Code (Legislative Department, Government of India)`, INDIA_CODE]]} />
-          <p className="small muted">A summary for general information. Always read the current text of the statute and any amendments before relying on it.</p>
+          <p className="note-soft">A summary for general information. Always read the current text of the statute and any amendments before relying on it.</p>
         </article>
         <aside className="aside-sticky stack-l"><CtaCard advocate={advocateFor(l.topics[0]?.[0] || l.area, l.topics[0]?.[1] || null)} matter={MATTER[l.area]} /></aside>
       </div>
