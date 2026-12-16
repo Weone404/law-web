@@ -548,3 +548,8 @@ em.kw-serif, .kw-serif { color: var(--red); }
 .svc p.svc-n { color: var(--red); }
 .aside-sticky .card-elev { border-top-color: var(--red); }
 .aside-sticky .card-elev .tag:first-child, .aside-sticky .card-elev > .tag { color: var(--red); }
+
+/* Practice-area headings in crimson (Criminal law, Family law, …) */
+h2[id^="a-"], h2[id^="a-"] a, h2[id^="g-"], h2[id^="l-"], .svc h3, .area-h1 { color: var(--red); }
+h2[id^="a-"] a:hover { color: var(--red-deep); }
+.svc h3 a { color: var(--red); } .svc h3 a:hover { color: var(--red-deep); }

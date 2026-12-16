@@ -39,7 +39,7 @@ export default async function AreaPage({ params }) {
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
-          <h1 className="h1-page">{a.h1}</h1>
+          <h1 className="h1-page area-h1">{a.h1}</h1>
           <p className="answer">{a.answer}</p>
           <MetaLine />
         </div>
