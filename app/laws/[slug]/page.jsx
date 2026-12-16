@@ -35,14 +35,14 @@ export default async function LawPage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: l.metaTitle, description: l.metaDescription, about, reviewed: true }), articleNode({ path, headline: l.name, description: l.metaDescription }), breadcrumbNode(crumbs), faqNode(path, l.faqs))} />
+      <JsonLd data={graph(webPageNode({ path, name: l.metaTitle, description: l.metaDescription, about, reviewed: true, updated: l.updated }), articleNode({ path, headline: l.name, description: l.metaDescription, modified: l.updated }), breadcrumbNode(crumbs), faqNode(path, l.faqs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page">{l.name}</h1>
           <p className="answer">{l.answer}</p>
           <Assure />
-          <MetaLine />
+          <MetaLine updated={l.updated} />
         </div>
       </header>
       <div className="wrap article">

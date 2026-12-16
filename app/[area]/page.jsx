@@ -35,13 +35,13 @@ export default async function AreaPage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: a.metaTitle, description: a.metaDescription, type: 'CollectionPage', reviewed: true }), serviceNode({ path, name: a.h1, description: a.summary, area: a.name }), breadcrumbNode(crumbs), faqNode(path, a.faqs))} />
+      <JsonLd data={graph(webPageNode({ path, name: a.metaTitle, description: a.metaDescription, type: 'CollectionPage', reviewed: true, updated: a.updated }), serviceNode({ path, name: a.h1, description: a.summary, area: a.name }), breadcrumbNode(crumbs), faqNode(path, a.faqs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page area-h1">{a.h1}</h1>
           <p className="answer">{a.answer}</p>
-          <MetaLine />
+          <MetaLine updated={a.updated} />
         </div>
       </header>
 
