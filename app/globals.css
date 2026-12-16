@@ -503,3 +503,11 @@ caption { background: linear-gradient(180deg, #FFFFFF, #FBF8F2); }
 tbody td:first-child { color: var(--ch-ink); font-weight: 600; white-space: nowrap; }
 @media (hover: hover) { tbody tr { transition: background-color .25s var(--ease); } tbody tr:hover { background: #FBF7EF; } }
 tbody th { color: var(--ch-ink); font-size: 14px; letter-spacing: .04em; font-weight: 600; background: #FBF8F2; }
+
+/* Rotating matter word: premium crimson so it reads as the key word */
+.rot-word { color: #9B1B30; font-weight: 500; }
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .rot-word { background-image: linear-gradient(180deg, #B0213A 0%, #8A1528 60%, #6E0F1F 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .06em; }
+}
+.rot { height: 1.26em; margin-bottom: -.14em; }
+.rot-word { padding-bottom: .22em; }
