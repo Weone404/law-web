@@ -1,0 +1,13 @@
+# After each successful Production deploy on Vercel, tell IndexNow (Bing, Copilot, Yandex and others)
+# about pages whose sitemap date changed in the last 3 days. The key is public by design (it is served at /<key>.txt).
+name: IndexNow after deploy
+on: deployment_status
+jobs:
+  indexnow:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: sleep 20 && node scripts/indexnow.mjs --recent 3
