@@ -32,9 +32,9 @@ export default function ChequeCalcPage() {
           <MetaLine updated={UPDATED} />
         </div>
       </header>
+      <section className="wrap cc-wrap" aria-label="Deadline planner"><ChequeCalc /></section>
       <div className="wrap article">
         <article className="prose">
-          <ChequeCalc />
           <h2 id="rules">Which deadlines apply?</h2>
           <LawTable caption="Cheque bounce deadlines" head={['Step', 'Time limit']} rows={[['Present the cheque', 'Within 3 months of the cheque date'], ['Send the demand notice', 'Within 30 days of the return memo'], ['Drawer pays', 'Within 15 days of receiving the notice'], ['File the complaint', 'Within 1 month after the 15 days end']]} />
           <h2 id="faq">Questions people ask</h2>
