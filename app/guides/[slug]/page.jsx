@@ -21,7 +21,7 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const g = guideBySlug(slug);
   if (!g) return {};
-  return meta({ path: `/guides/${slug}`, title: g.metaTitle, description: g.metaDescription, type: 'article', published: '2026-12-14' });
+  return meta({ path: `/guides/${slug}`, title: g.metaTitle, description: g.metaDescription, type: 'article', published: g.updated || '2026-12-14', modified: g.updated });
 }
 
 export default async function GuidePage({ params }) {

@@ -59,6 +59,7 @@ export default async function TopicPage({ params }) {
         <article className="prose">
           <Tldr items={t.tldr} />
 
+          {t.tool && <p className="tool-callout"><Link href={t.tool[0]}>{t.tool[1]}</Link><span>Free tool</span></p>}
           <h2 id="who">Who is this for?</h2>
           <CheckList items={t.whoFor} />
 
