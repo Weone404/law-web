@@ -17,7 +17,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   applicationName: 'Legal Justice Group',
   formatDetection: { telephone: false, address: false, email: false },
-  icons: { icon: '/icon.png', apple: '/apple-touch-icon.png' },
+  icons: { icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/icon.png', type: 'image/png', sizes: '192x192' }], apple: '/apple-touch-icon.png' },
 };
 
 export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#FFFFFF' };
