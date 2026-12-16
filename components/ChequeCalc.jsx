@@ -165,11 +165,30 @@ export default function ChequeCalc() {
     if (pts.length < 2) return null;
     const a = Math.min(...pts.map((p) => p.d.getTime()), now.getTime()), b = Math.max(...pts.map((p) => p.d.getTime()), now.getTime());
     const pos = (d) => (b === a ? 0 : ((d.getTime() - a) / (b - a)) * 100);
-    const sorted = pts.map((p) => ({ ...p, x: pos(p.d) })).sort((p, q) => p.x - q.x);
-    let last = -100, lastUp = false;
-    sorted.forEach((p) => { p.up = p.x - last < 14 ? !lastUp : false; if (!p.up) { last = p.x; } lastUp = p.up; if (p.up) last = p.x; });
-    return { pts: sorted, today: pos(now) };
+    return { pts: pts.map((p) => ({ ...p, x: pos(p.d) })).sort((p, q) => p.x - q.x), today: pos(now) };
   }, [c, r, rows, now]);
+  // Lay labels out on two lanes (below, above) using the track's real width; if three labels would still
+  // collide, the journey is shown as a vertical list instead, so text never overlaps.
+  const trackRef = useRef(null);
+  const [trackW, setTrackW] = useState(0);
+  useEffect(() => {
+    const el = trackRef.current; if (!el || typeof ResizeObserver === 'undefined') return undefined;
+    const ro = new ResizeObserver(([e]) => setTrackW(e.contentRect.width)); ro.observe(el);
+    return () => ro.disconnect();
+  }, [tl]);
+  const lanes = useMemo(() => {
+    if (!tl || !trackW) return null;
+    const need = 96; const lastX = [-1e9, -1e9]; const out = [];
+    for (const p of tl.pts) {
+      const px = (p.x / 100) * trackW;
+      const lane = px - lastX[0] >= need ? 0 : px - lastX[1] >= need ? 1 : -1;
+      if (lane < 0) return 'list';
+      lastX[lane] = px; out.push({ ...p, up: lane === 1 });
+    }
+    const tx = (tl.today / 100) * trackW;
+    if (out.some((p) => p.up && Math.abs((p.x / 100) * trackW - tx) < 70)) return 'list';
+    return out;
+  }, [tl, trackW]);
 
   const Cal = (
     <div className={`cc-cal${calOpen ? ' is-open' : ''}`} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
@@ -285,9 +304,9 @@ export default function ChequeCalc() {
       </div>
 
       {tl && (
-        <div className="cc-tl" aria-label="Deadline journey">
-          <div className="cc-track"><span className="cc-today-mark" style={{ left: `${tl.today}%` }}><b>Today</b></span>
-            {tl.pts.map((p, i) => <span key={i} className={`cc-pt t-${p.t}${p.up ? ' up' : ''}`} style={{ left: `${p.x}%` }}><i /><em>{p.k}</em><small>{short(p.d)}</small></span>)}
+        <div className={`cc-tl${lanes === 'list' ? ' as-list' : ''}`} aria-label="Deadline journey">
+          <div className="cc-track" ref={trackRef}><span className="cc-today-mark" style={{ left: `${tl.today}%` }}><b>Today</b></span>
+            {Array.isArray(lanes) && lanes.map((p, i) => <span key={i} className={`cc-pt t-${p.t}${p.up ? ' up' : ''}`} style={{ left: `${p.x}%` }}><i /><em>{p.k}</em><small>{short(p.d)}</small></span>)}
           </div>
           <ol className="cc-tl-list">{tl.pts.map((p, i) => <li key={i} className={`t-${p.t}`}><i /><span>{p.k}</span><small>{short(p.d)} {p.d.getUTCFullYear()}</small></li>)}</ol>
         </div>

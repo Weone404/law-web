@@ -36,7 +36,7 @@ export default function Header({ phoneHref, phoneLabel }) {
   return (
     <header className="header" data-scrolled={scrolled ? 'true' : 'false'}>
       <div className="wrap">
-        <Link href="/" className="brand" aria-label="Legal Justice Group home"><span className="brand-text"><span className="brand-name">Legal Group</span><span className="brand-sub">Advocates</span></span></Link>
+        <Link href="/" className="brand" aria-label="Legal Justice Group home" onClick={(e) => { if (path === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } setOpen(false); }}><span className="brand-text"><span className="brand-name">Legal Group</span><span className="brand-sub">Advocates</span></span></Link>
         <nav className="nav" aria-label="Main">
           {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</Link>)}
         </nav>
@@ -47,13 +47,13 @@ export default function Header({ phoneHref, phoneLabel }) {
       </div>
       <div id="site-menu" className="menu-panel" role="dialog" aria-modal="true" aria-label="Menu" hidden={!open}>
         <div className="menu-head">
-          <Link href="/" className="brand" aria-label="Legal Justice Group home"><span className="brand-text"><span className="brand-name">Legal Group</span><span className="brand-sub">Advocates</span></span></Link>
+          <Link href="/" className="brand" aria-label="Legal Justice Group home" onClick={(e) => { if (path === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } setOpen(false); }}><span className="brand-text"><span className="brand-name">Legal Group</span><span className="brand-sub">Advocates</span></span></Link>
           <button ref={closeBtn} type="button" className="menu-btn" aria-label="Close menu" onClick={() => setOpen(false)}>
             <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" strokeWidth="1.5" /></svg>
           </button>
         </div>
         <nav className="menu-links" aria-label="Mobile">
-          <Link href="/">Home<RowArrow /></Link>
+          <Link href="/" onClick={(e) => { setOpen(false); if (path === '/') { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }}>Home<RowArrow /></Link>
           {NAV.map((n) => <Link key={n.href} href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}<RowArrow /></Link>)}
           <Link href="/about">About<RowArrow /></Link>
         </nav>
