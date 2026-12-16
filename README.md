@@ -1,196 +1,39 @@
-# ⚖️ LEX INDIA — Premium Legal Technology Platform
+# legalgroup.in — Legal Group website (rebuild, Dec 2026)
 
-A startup-grade, production-ready **Next.js 14** legal platform built for:
-- 📚 **Law Students** — Notes, Case Laws, Bare Acts, Blogs, Career Guidance
-- ⚖️ **Practicing Lawyers** — Profiles, Consultation Booking, Client Management
-- 🏛️ **Law Firm** — Firm credibility, Mission/Vision, Leadership, Why-Choose-Us
-- 🇮🇳 **Indian Laws** — Live updates on new laws, amendments, and court orders
+Next.js 16 (App Router), React 19, static pages, one stylesheet. No UI framework.
 
----
+## Fill these before going live
+All firm facts live in **`lib/firm.js`** — the only file to edit. Anything left `null` is hidden
+everywhere and left out of the structured data, so nothing invented is ever published
+(Bar Council of India Rule 36).
 
-## ✨ Key Features
+- advocate name(s), enrolment no., State Bar Council, year, qualifications, practice areas, courts, photo
+- office address + PIN, phone (10 digits), WhatsApp, email, hours, Google Business Profile URL
+- `policies.reviewFee`, `policies.onlineConsultation`
 
-| Feature | Description |
-|---------|-------------|
-| **6 Full Pages** | Home, Students, Services, Firm, Laws, Contact |
-| **Custom Cursor** | Gold law-themed cursor with ⚖️ 🔨 📖 morphing effects |
-| **Loading Screen** | Animated SVG Justice Scale (shows on first visit) |
-| **Dark/Light Theme** | Persisted in localStorage, system preference fallback |
-| **Global Search** | Cross-resource search on `/search` page |
-| **API Routes** | `/api/contact`, `/api/laws`, `/api/lawyers` — backend-ready |
-| **Framer Motion** | Page transitions, scroll animations, stagger effects |
-| **Mobile-First** | Responsive across all screen sizes, hamburger nav |
-| **SEO** | Full Next.js Metadata API, OpenGraph, Twitter cards |
+Phone set → Call and WhatsApp buttons appear (header menu, contact page, phone bottom bar).
+Advocates set → hero line, advocate section, `/advocates` (indexed), Person schema, "Reviewed by" on every page.
 
----
+## Keys (one place)
+`.env.example` lists every key. Add them in Vercel → Project → Settings → Environment Variables:
+`NEXT_PUBLIC_GA_MEASUREMENT_ID`, `CRM_LEGAL_INGEST_URL`, `CRM_LEGAL_INGEST_TOKEN`,
+`RESEND_API_KEY`, `ENQUIRY_ALERT_FROM`, `ENQUIRY_ALERT_TO`.
 
-## 🚀 Getting Started
+## Enquiries → CRM
+Form → `/api/enquiry` (validation, honeypot, rate limit, consent) → Supabase Edge Function
+`crm-leads/legal` → CRM **Leads › Legal Group** tab. Also emails the firm (Resend) if keys are set.
+If neither works, the visitor is told to retry — no enquiry is silently lost.
+CRM side: migration `166_legal_group_leads.sql` + `crm-leads` function update (CRM repo).
 
-### Prerequisites
-- Node.js 18.17+
-- npm / yarn / pnpm
+## Structure
+- `lib/content/practice.js` — 4 practice areas, 17 topic pages
+- `lib/content/guides.js` — 10 how-to guides
+- `lib/content/laws.js` — 21 law guides (replaces the 185 thin /laws pages)
+- `lib/redirects.mjs` — 301 map for every old URL (all 260 old sitemap URLs verified)
+- `lib/schema.js` — one JSON-LD @graph per page (Organization/LegalService, WebSite, WebPage, Service, Article, FAQPage, BreadcrumbList, Person)
+- `app/sitemap.js`, `app/robots.js`, `app/llms.txt`
 
-### Installation
-
-```bash
-# 1. Clone or extract the project
-cd lex-india
-
-# 2. Install dependencies
-npm install
-
-# 3. Copy environment variables
-cp .env.example .env.local
-# Edit .env.local with your API keys
-
-# 4. Run development server
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Production Build
-
-```bash
-npm run build
-npm start
-```
-
----
-
-## 📁 Project Structure
-
-```
-lex-india/
-├── app/                    # Next.js App Router pages
-│   ├── layout.jsx          # Root layout (Cursor, Nav, Footer)
-│   ├── page.jsx            # Home (/)
-│   ├── globals.css         # Global styles & CSS variables
-│   ├── not-found.jsx       # Custom 404
-│   ├── students/page.jsx   # /students
-│   ├── services/page.jsx   # /services
-│   ├── firm/page.jsx       # /firm
-│   ├── laws/page.jsx       # /laws
-│   ├── search/page.jsx     # /search
-│   ├── contact/page.jsx    # /contact
-│   └── api/
-│       ├── contact/route.js
-│       ├── laws/route.js
-│       └── lawyers/route.js
-├── components/
-│   ├── cursor/CustomCursor.jsx
-│   ├── loading/LoadingWrapper.jsx
-│   ├── layout/{Navigation,Footer}.jsx
-│   ├── home/{Hero,PracticeAreas,Stats,Testimonials,CTA}.jsx
-│   ├── ui/{SearchBar,SectionHeader,PageHeader,
-│   │       ResourceCard,LawyerCard,LawUpdateCard,
-│   │       PracticeFilter}.jsx
-│   └── forms/ConsultationForm.jsx
-├── hooks/useTheme.js
-└── lib/constants/
-    ├── studentResources.js
-    ├── lawUpdates.js
-    └── lawyers.js
-```
-
----
-
-## 🎨 Design System
-
-### Color Palette
-```css
---gold-primary: #C9A84C   /* Primary accent */
---gold-dark:    #8B6914   /* Hover/gradient end */
---gold-light:   #F0D060   /* Highlight */
---dark-bg:      #050D1A   /* Page background (dark) */
---dark-surface: #080F1E   /* Card background */
---dark-elevated:#0A1628   /* Elevated surface */
-```
-
-### Typography
-- **Headings:** Playfair Display (Google Fonts) — serif, authoritative
-- **Body:** Crimson Text (Google Fonts) — readable, classic legal style
-
----
-
-## 🎬 Animation System
-
-| Animation | Component | Description |
-|-----------|-----------|-------------|
-| Loading Screen | `LoadingWrapper` | SVG Justice Scale, pillar reveal, shimmer bar |
-| Custom Cursor | `CustomCursor` | Gold ring + dot, RAF lerp, context-aware morphing |
-| Hero Entrance | `HeroSection` | Staggered CSS opacity/translateY |
-| Card Reveals | All grids | Framer Motion `whileInView` stagger |
-| Page Transitions | `AnimatePresence` | Fade on route change |
-| Hero BG | CSS | `heroPulse` radial glow animation |
-
----
-
-## 🔌 Backend Integration (Phase 2)
-
-The API routes are ready. To go live:
-
-1. **Database:** Add Prisma + PostgreSQL
-   ```bash
-   npm install prisma @prisma/client
-   ```
-
-2. **CMS:** Connect Strapi or Sanity for law articles
-
-3. **Email:** Enable Resend in `/api/contact/route.js`
-   ```bash
-   npm install resend
-   ```
-
-4. **Auth:** Add NextAuth.js for lawyer/student login
-   ```bash
-   npm install next-auth
-   ```
-
-5. **Payments:** Razorpay for consultation fees
-   ```bash
-   npm install razorpay
-   ```
-
----
-
-## 📱 Custom Cursor Behavior
-
-```
-data-cursor="scale" → ⚖️ Justice Scale + gold pulse
-data-cursor="gavel" → 🔨 Gavel + gold pulse  
-data-cursor="book"  → 📖 Law Book + gold pulse
-<button> / <a>      → Enlarged gold ring
-default             → Standard gold dot + ring
-Mobile              → Cursor disabled automatically
-```
-
----
-
-## 🚀 Deployment
-
-### Vercel (Recommended)
-```bash
-npm install -g vercel
-vercel
-```
-
-For the production domain, add both `legalgroup.in` and `www.legalgroup.in` in
-Vercel Project Settings → Domains, then set `www.legalgroup.in` as the primary
-domain. The checked-in `vercel.json` redirects the non-www hostname to the
-primary host while preserving the path and query string.
-
-### Docker
-```dockerfile
-FROM node:18-alpine
-WORKDIR /app
-COPY . .
-RUN npm install && npm run build
-EXPOSE 3000
-CMD ["npm", "start"]
-```
-
----
-
-## 📄 License
-Built for Lex India Law Chambers. All rights reserved.
+## Checks
+`npm run check` — titles ≤ 60, descriptions 120–150, answer blocks 35–75 words.
+`npm run build` — must pass; `npm audit --omit=dev` — 0 vulnerabilities.
+Update `CONTENT_UPDATED` in `lib/site.js` whenever content is re-reviewed.

@@ -1,46 +1,26 @@
-/**
- * app/terms-of-use/page.jsx
- * Terms of Use page
- */
+import Breadcrumbs from '@/components/Breadcrumbs';
+import { meta } from '@/lib/seo';
 
-export default function TermsOfUsePage() {
+export const metadata = meta({ path: '/terms-of-use', title: 'Terms of Use | Legal Justice Group', description: 'Terms for using the Legal Justice Group website: information only, no legal advice, limits on accuracy, intellectual property and the governing law.' });
+
+export default function Terms() {
   return (
-    <div className="dark-gold-surface" style={{ minHeight: '100vh', padding: '96px 24px 80px', background: 'var(--dark-bg)' }}>
-      <div style={{ maxWidth: 860, margin: '0 auto' }}>
-        <h1 style={{ fontFamily: 'var(--font-heading)', fontSize: 'clamp(34px, 5vw, 52px)', color: '#fff', marginBottom: 20 }}>
-          Terms of Use
-        </h1>
-        <p style={{ fontFamily: 'var(--font-body)', fontSize: 17, color: 'rgba(255,255,255,0.75)', lineHeight: 1.8, marginBottom: 28 }}>
-          Welcome to legalgroup. By using our website and services, you agree to these terms and conditions. Please read them carefully before continuing.
-        </p>
-
-        <section style={{ marginBottom: 32 }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 24, color: 'var(--gold-primary)', marginBottom: 14 }}>
-            Use of Our Platform
-          </h2>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'rgba(255,255,255,0.7)', lineHeight: 1.8 }}>
-            You may use legalgroup for lawful purposes only. You agree not to misuse our platform, submit false information, or attempt to access restricted areas of the site.
-          </p>
-        </section>
-
-        <section style={{ marginBottom: 32 }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 24, color: 'var(--gold-primary)', marginBottom: 14 }}>
-            Intellectual Property
-          </h2>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'rgba(255,255,255,0.7)', lineHeight: 1.8 }}>
-            All content on this site is owned or licensed by legalgroup. You may not reproduce, distribute, or modify our content without permission.
-          </p>
-        </section>
-
-        <section style={{ marginBottom: 32 }}>
-          <h2 style={{ fontFamily: 'var(--font-heading)', fontSize: 24, color: 'var(--gold-primary)', marginBottom: 14 }}>
-            Limitation of Liability
-          </h2>
-          <p style={{ fontFamily: 'var(--font-body)', fontSize: 15, color: 'rgba(255,255,255,0.7)', lineHeight: 1.8 }}>
-            legalgroup is not liable for indirect or consequential damages from using this platform. Our services are provided "as is" without warranties to the fullest extent permitted by law.
-          </p>
-        </section>
-      </div>
-    </div>
+    <>
+      <header className="page-head"><div className="wrap">
+        <Breadcrumbs items={[{ name: 'Home', href: '/' }, { name: 'Terms of use', href: '/terms-of-use' }]} />
+        <h1 className="h1-page">Terms of use</h1>
+      </div></header>
+      <div className="wrap article"><div className="prose">
+        <p>By using this website you agree to these terms. If you do not agree, please do not use the website.</p>
+        <h2>Information only</h2>
+        <p>Content on this website is general information about Indian law and about Legal Justice Group. It is not legal advice and does not create an advocate–client relationship. Read the <a href="/disclaimer">disclaimer</a>.</p>
+        <h2>Accuracy</h2>
+        <p>We review the content periodically and show the date of the last review on each page, but the law changes and we cannot guarantee that every page is complete or current at all times.</p>
+        <h2>Intellectual property</h2>
+        <p>The text and design of this website belong to Legal Justice Group. You may quote short passages with a link to the page; you may not copy the website or substantial parts of it.</p>
+        <h2>Governing law</h2>
+        <p>These terms are governed by the laws of India, and courts in Delhi have jurisdiction.</p>
+      </div></div>
+    </>
   );
 }

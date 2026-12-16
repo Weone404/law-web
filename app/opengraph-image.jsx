@@ -1,17 +1,21 @@
 import { ImageResponse } from 'next/og';
 
-export const runtime = 'edge';
-
-export const alt = 'legalgroup legal services and Indian law resources';
+export const alt = 'Legal Justice Group — advocates';
 export const size = { width: 1200, height: 630 };
 export const contentType = 'image/png';
 
-export default function OpenGraphImage() {
+export default function OgImage() {
   return new ImageResponse(
-    <div style={{ background: '#0B1117', color: '#F7F2E8', width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: 80, fontFamily: 'serif' }}>
-      <div style={{ color: '#D4B058', fontSize: 28, letterSpacing: 8 }}>LEGAL SERVICES</div>
-      <div style={{ fontSize: 76, fontWeight: 700, marginTop: 24 }}>legalgroup</div>
-      <div style={{ fontSize: 32, marginTop: 20, color: '#B8C2C9' }}>Lawyers, legal services and Indian law resources</div>
-    </div>
+    (
+      <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: 80, background: '#F7F4EE', color: '#0F1B2D', fontFamily: 'Georgia, serif' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+          <div style={{ width: 64, height: 64, border: '2px solid #0F1B2D', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 28 }}>LG</div>
+          <div style={{ fontSize: 40 }}>Legal Justice Group</div>
+        </div>
+        <div style={{ fontSize: 72, lineHeight: 1.05, maxWidth: 980 }}>Clear counsel for criminal, family, property and civil matters.</div>
+        <div style={{ display: 'flex', width: '100%', height: 6, background: '#A07A3F' }} />
+      </div>
+    ),
+    size,
   );
 }
