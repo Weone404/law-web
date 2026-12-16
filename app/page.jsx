@@ -64,15 +64,7 @@ const initials = (name) => name.replace(/^(Senior )?Advocate /, '').split(' ').f
 
 export default function Home() {
   const seniors = FIRM.advocates.filter((a) => a.title === 'Senior Advocate').map((a) => a.name.replace(/^Senior Advocate /, ''));
-  const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const n = FIRM.advocates.length;
-  const lede = (
-    <>
-      Legal Justice Group is a group of <strong>{words[n] || n} advocates</strong>
-      {seniors.length ? <>, including <strong>Senior Advocate{seniors.length > 1 ? 's' : ''} {seniors.join(' and ')}</strong></> : null}
-      , for <strong>criminal, family, property and civil</strong> matters. We read your papers, explain your options in <strong>plain language</strong> and act for you in court.
-    </>
-  );
   const faqs = homeFaqs();
   const featured = ['bail-vs-anticipatory-bail', 'mutual-consent-divorce-process-delhi', 'how-to-file-an-fir-in-delhi'].map((s) => GUIDES.find((g) => g.slug === s));
   const advocates = advocatesWithMatters();
@@ -85,7 +77,7 @@ export default function Home() {
         <div className="wrap hero-grid">
           <div className="hero-copy">
             <p className="eyebrow">Law · Rights · Justice</p>
-            <HeroLead items={finderItems()} lede={lede} />
+            <HeroLead items={finderItems()} />
           </div>
           <div className="hero-side" id="enquiry">
             <div className="enq"><EnquiryForm compact variant="glass" /></div>

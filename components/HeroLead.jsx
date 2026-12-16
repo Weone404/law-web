@@ -94,7 +94,7 @@ export default function HeroLead({ items, lede }) {
           </span>
         </span>
       </h1>
-      <p className="lede">{lede}</p>
+      {lede ? <p className="lede">{lede}</p> : null}
 
       <div className="finder" ref={boxRef}>
         <div className="finder-box">
