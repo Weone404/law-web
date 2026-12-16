@@ -767,3 +767,35 @@ td { overflow-wrap: anywhere; }
 .table-wrap table th:first-child { min-width: 0; }
 @media (max-width: 600px) { th, td { padding: 10px 12px; font-size: 14.5px; } thead th { font-size: 11.5px; } }
 thead th { white-space: normal; letter-spacing: .1em; line-height: 1.4; }
+
+/* ── Hover system: every title and link answers the pointer (crimson, smooth, consistent) ── */
+a, .rowlink h3, .tile h3, .svc h3 a, .faq summary, .toc a, .crumbs a, .footer a, .nav a, .chip, .link-u, .conv-tabs button { transition: color .28s var(--ease), background-color .28s var(--ease), border-color .28s var(--ease), transform .28s var(--ease), box-shadow .28s var(--ease); }
+@media (hover: hover) {
+  a:hover { color: var(--red); text-decoration-color: var(--red); }
+  /* list rows (practice areas, guides, laws, related, tools) */
+  .rowlink { position: relative; isolation: isolate; }
+  .rowlink::before { content: ''; position: absolute; z-index: -1; inset: 0 -18px; border-radius: 10px; background: linear-gradient(90deg, #FBF1F2, rgba(251,241,242,0)); opacity: 0; transform: scaleX(.96); transform-origin: left; transition: opacity .35s var(--ease), transform .45s var(--ease); }
+  .rowlink:hover::before { opacity: 1; transform: none; }
+  .rowlink:hover h3 { color: var(--red); }
+  .rowlink:hover p { color: var(--ink); }
+  .rowlink:hover svg { transform: translateX(8px); }
+  /* cards */
+  .tile:hover h3, .svc:hover h3 a { color: var(--red); }
+  .tile:hover { box-shadow: inset 0 -3px 0 var(--red); }
+  .svc:hover { box-shadow: inset 0 3px 0 var(--red); }
+  .adv:hover h3 { color: var(--red); }
+  /* small links */
+  .faq summary:hover { color: var(--red); }
+  .toc a:hover { color: var(--red); }
+  .crumbs a:hover { color: var(--red); }
+  .footer a:hover { color: var(--red); }
+  .nav a:hover { color: var(--red); }
+  .menu-links a:hover { color: var(--red); }
+  .chip:hover { color: var(--red); }
+  .tool-callout:hover { background: #F9E6E9; }
+  .conv-tabs button:not(.is-on):hover { border-color: var(--red); color: var(--red); }
+  .brand:hover .brand-name { color: var(--red); }
+  .prose a:not(.btn):not(.link-u):hover { color: var(--red); text-decoration-thickness: 2px; }
+}
+.brand-name { transition: color .28s var(--ease); }
+.rowlink:focus-visible h3, .tile:focus-visible h3 { color: var(--red); }
