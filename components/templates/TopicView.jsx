@@ -12,13 +12,13 @@ const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-l
 
 // One template for a matter page in English or Hindi. `t` holds the page text; `base` holds shared facts
 // (area, slug, tool link) from the English record.
-export default function TopicView({ t, base, area, lang = 'en', path, crumbs, advocate, laws = [], guides = [], siblings = [], altHref = null, schema = true }) {
+export default function TopicView({ t, base, area, lang = 'en', path, crumbs, advocate, laws = [], guides = [], siblings = [], altHref = null, schema = true, reviewedBy = null }) {
   const L = UI[lang];
   const tool = t.tool || base.tool;
   return (
     <div lang={lang === 'hi' ? 'hi-IN' : undefined}>
       {schema && <JsonLd data={graph(
-        webPageNode({ path, name: t.metaTitle, description: t.metaDescription, reviewed: true, updated: t.updated }),
+        webPageNode({ path, name: t.metaTitle, description: t.metaDescription, reviewedBy, updated: t.updated, lang: lang === 'hi' ? 'hi-IN' : 'en-IN' }),
         serviceNode({ path, name: t.h1, description: t.answer, area: area.name }),
         articleNode({ path, headline: t.h1, description: t.metaDescription, published: t.updated, modified: t.updated }),
         breadcrumbNode(crumbs), faqNode(path, t.faqs),
@@ -29,7 +29,7 @@ export default function TopicView({ t, base, area, lang = 'en', path, crumbs, ad
           <h1 className="h1-page">{t.h1}</h1>
           <p className="answer">{t.answer}</p>
           <Assure lang={lang} />
-          <MetaLine updated={t.updated} lang={lang} />
+          <MetaLine updated={t.updated} lang={lang} reviewedBy={reviewedBy} />
         </div>
       </header>
 

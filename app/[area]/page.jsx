@@ -10,11 +10,13 @@ import { GUIDES } from '@/lib/content/guides';
 import { lawBySlug } from '@/lib/content/laws';
 import { meta } from '@/lib/seo';
 import { advocateFor } from '@/lib/firm';
+import { reviewOf } from '@/lib/reviews';
 
 const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { breadcrumbNode, faqNode, graph, serviceNode, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
+export const revalidate = 600; // picks up advocate sign-offs from the CRM
 export const generateStaticParams = () => AREAS.map((a) => ({ area: a.slug }));
 
 export async function generateMetadata({ params }) {
@@ -29,19 +31,20 @@ export default async function AreaPage({ params }) {
   const a = areaBySlug(area);
   if (!a) notFound();
   const path = `/${a.slug}`;
+  const rev = await reviewOf(path);
   const topics = topicsOf(a.slug);
   const guides = GUIDES.filter((g) => g.area === a.slug);
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Practice areas', href: '/practice-areas' }, { name: a.name, href: path }];
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: a.metaTitle, description: a.metaDescription, type: 'CollectionPage', reviewed: true, updated: a.updated }), serviceNode({ path, name: a.h1, description: a.summary, area: a.name }), breadcrumbNode(crumbs), faqNode(path, a.faqs))} />
+      <JsonLd data={graph(webPageNode({ path, name: a.metaTitle, description: a.metaDescription, type: 'CollectionPage', reviewedBy: rev, updated: a.updated }), serviceNode({ path, name: a.h1, description: a.summary, area: a.name }), breadcrumbNode(crumbs), faqNode(path, a.faqs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page area-h1">{a.h1}</h1>
           <p className="answer">{a.answer}</p>
-          <MetaLine updated={a.updated} />
+          <MetaLine updated={a.updated} reviewedBy={rev} />
         </div>
       </header>
 

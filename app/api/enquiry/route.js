@@ -116,3 +116,24 @@ export async function POST(req) {
   }
   return json(200, { ok: true });
 }
+
+// GET /api/enquiry?health=1 — the CRM's daily form check. Confirms the CRM hand-off works (token accepted, database
+// reachable) and that email alerts are configured, without creating a lead or sending an email.
+export async function GET(req) {
+  if (new URL(req.url).searchParams.get('health') !== '1') return json(404, { error: 'Not found.' });
+  const ip = (req.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
+  if (limited(`health:${ip}`)) return json(429, { ok: false, error: 'Too many checks.' });
+  const url = process.env.CRM_LEGAL_INGEST_URL;
+  const token = process.env.CRM_LEGAL_INGEST_TOKEN;
+  let crm = 'not configured';
+  if (url && token) {
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'x-health-check': '1', 'Content-Type': 'application/json' }, body: '{}', signal: AbortSignal.timeout(10000) });
+      const b = await res.json().catch(() => ({}));
+      crm = res.ok && b.check === true ? 'ok' : `failed (${res.status})`;
+    } catch (e) { crm = `failed (${e?.name === 'TimeoutError' ? 'timeout' : 'no answer'})`; }
+  }
+  const email = process.env.RESEND_API_KEY && process.env.ENQUIRY_ALERT_TO && process.env.ENQUIRY_ALERT_FROM ? 'configured' : 'not configured';
+  const ok = crm === 'ok';
+  return json(ok ? 200 : 503, { ok, crm, email, ...(ok ? {} : { detail: crm === 'not configured' ? 'CRM hand-off is not configured on the website' : `CRM hand-off ${crm}` }) });
+}

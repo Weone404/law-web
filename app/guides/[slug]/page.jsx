@@ -9,11 +9,13 @@ import { areaBySlug, topicBy } from '@/lib/content/practice';
 import { lawBySlug } from '@/lib/content/laws';
 import { meta } from '@/lib/seo';
 import { advocateFor } from '@/lib/firm';
+import { reviewOf } from '@/lib/reviews';
 
 const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
+export const revalidate = 600; // picks up advocate sign-offs from the CRM
 export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
 const id = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
@@ -29,6 +31,7 @@ export default async function GuidePage({ params }) {
   const g = guideBySlug(slug);
   if (!g) notFound();
   const path = `/guides/${slug}`;
+  const rev = await reviewOf(path);
   const area = areaBySlug(g.area);
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Legal guides', href: '/guides' }, { name: g.title, href: path }];
   const topics = g.related.topics.map(([a, t]) => topicBy(a, t)).filter(Boolean);
@@ -36,7 +39,7 @@ export default async function GuidePage({ params }) {
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: g.metaTitle, description: g.metaDescription, reviewed: true, updated: g.updated }), articleNode({ path, headline: g.title, description: g.metaDescription, published: g.updated, modified: g.updated }), breadcrumbNode(crumbs))} />
+      <JsonLd data={graph(webPageNode({ path, name: g.metaTitle, description: g.metaDescription, reviewedBy: rev, updated: g.updated }), articleNode({ path, headline: g.title, description: g.metaDescription, published: g.updated, modified: g.updated }), breadcrumbNode(crumbs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
@@ -44,7 +47,7 @@ export default async function GuidePage({ params }) {
           <h1 className="h1-page" style={{ marginTop: 16 }}>{g.title}</h1>
           <p className="answer">{g.answer}</p>
           <Assure />
-          <MetaLine updated={g.updated} />
+          <MetaLine updated={g.updated} reviewedBy={rev} />
         </div>
       </header>
       <div className="wrap article">

@@ -10,11 +10,13 @@ import { topicBy } from '@/lib/content/practice';
 import { INDIA_CODE } from '@/lib/site';
 import { meta } from '@/lib/seo';
 import { advocateFor } from '@/lib/firm';
+import { reviewOf } from '@/lib/reviews';
 
 const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, faqNode, graph, webPageNode } from '@/lib/schema';
 
 export const dynamicParams = false;
+export const revalidate = 600; // picks up advocate sign-offs from the CRM
 export const generateStaticParams = () => LAWS.map((l) => ({ slug: l.slug }));
 
 export async function generateMetadata({ params }) {
@@ -29,20 +31,21 @@ export default async function LawPage({ params }) {
   const l = lawBySlug(slug);
   if (!l) notFound();
   const path = `/laws/${slug}`;
+  const rev = await reviewOf(path);
   const crumbs = [{ name: 'Home', href: '/' }, { name: 'Indian laws', href: '/laws' }, { name: l.short, href: path }];
   const topics = l.topics.map(([a, t]) => topicBy(a, t)).filter(Boolean);
   const about = { '@type': 'Legislation', name: l.name, legislationJurisdiction: 'IN', alternateName: l.short };
 
   return (
     <>
-      <JsonLd data={graph(webPageNode({ path, name: l.metaTitle, description: l.metaDescription, about, reviewed: true, updated: l.updated }), articleNode({ path, headline: l.name, description: l.metaDescription, modified: l.updated }), breadcrumbNode(crumbs), faqNode(path, l.faqs))} />
+      <JsonLd data={graph(webPageNode({ path, name: l.metaTitle, description: l.metaDescription, about, reviewedBy: rev, updated: l.updated }), articleNode({ path, headline: l.name, description: l.metaDescription, modified: l.updated }), breadcrumbNode(crumbs), faqNode(path, l.faqs))} />
       <header className="page-head">
         <div className="wrap">
           <Breadcrumbs items={crumbs} />
           <h1 className="h1-page">{l.name}</h1>
           <p className="answer">{l.answer}</p>
           <Assure />
-          <MetaLine updated={l.updated} />
+          <MetaLine updated={l.updated} reviewedBy={rev} />
         </div>
       </header>
       <div className="wrap article">

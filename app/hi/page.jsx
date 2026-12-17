@@ -4,9 +4,15 @@ import { RowArrow } from '@/components/Icons';
 import { Assure } from '@/components/templates/Bits';
 import { HI_AREAS, HI_TOPICS } from '@/lib/content/hi/practice';
 import { meta } from '@/lib/seo';
+import { getReviews } from '@/lib/reviews';
 
 // The Hindi hub stays out of Google until at least one Hindi page has been reviewed.
-export const metadata = meta({ path: '/hi', title: 'हिंदी में क़ानूनी जानकारी | लीगल जस्टिस ग्रुप', description: 'ज़मानत, FIR, चेक बाउंस, साइबर फ़्रॉड और डिजिटल अरेस्ट स्कैम पर आसान हिंदी में क़ानूनी जानकारी, BNSS और BNS की धाराओं के साथ।', lang: 'hi', noindex: !Object.values(HI_TOPICS).some((t) => t.reviewed) });
+export const revalidate = 600;
+export async function generateMetadata() {
+  const rv = await getReviews();
+  const any = Object.entries(HI_TOPICS).some(([k, t]) => t.reviewed || rv.has(`/${k}|hi`));
+  return meta({ path: '/hi', title: 'हिंदी में क़ानूनी जानकारी | लीगल जस्टिस ग्रुप', description: 'ज़मानत, FIR, चेक बाउंस, साइबर फ़्रॉड और डिजिटल अरेस्ट स्कैम पर आसान हिंदी में क़ानूनी जानकारी, BNSS और BNS की धाराओं के साथ।', lang: 'hi', noindex: !any });
+}
 
 export default function HindiHome() {
   const groups = Object.keys(HI_AREAS).map((a) => [a, Object.entries(HI_TOPICS).filter(([k]) => k.startsWith(`${a}/`))]).filter(([, l]) => l.length);
