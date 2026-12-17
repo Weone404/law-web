@@ -799,3 +799,16 @@ a, .rowlink h3, .tile h3, .svc h3 a, .faq summary, .toc a, .crumbs a, .footer a,
 }
 .brand-name { transition: color .28s var(--ease); }
 .rowlink:focus-visible h3, .tile:focus-visible h3 { color: var(--red); }
+
+/* Hindi pages: Devanagari faces sit behind the Latin ones, so numbers and section codes keep the site's look */
+[lang|="hi"] { --font-sans: var(--font-sans-face), var(--font-hi-sans), system-ui, sans-serif; --font-serif: var(--font-serif-face), var(--font-hi-serif), Georgia, serif; }
+[lang|="hi"] body, [lang|="hi"] { line-height: 1.8; }
+[lang|="hi"] h1, [lang|="hi"] h2, [lang|="hi"] h3 { line-height: 1.32; letter-spacing: 0; }
+[lang|="hi"] .h1-page { font-size: clamp(32px, 4.2vw, 56px); }
+[lang|="hi"] .tag, [lang|="hi"] .inc-k, [lang|="hi"] .eyebrow, [lang|="hi"] .tldr h2 { letter-spacing: .02em; text-transform: none; }
+.head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.lang-switch { font-size: 13.5px; font-weight: 600; color: var(--red); text-decoration: none; padding: 6px 12px; border: 1px solid rgba(155,27,48,.35); border-radius: 999px; }
+.lang-switch:hover { background: var(--red); color: #fff; }
+[lang|="hi"] .crumbs, [lang|="hi"] .crumbs a, [lang|="hi"] .crumbs span { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.hi-list { display: grid; gap: 0; }
+.faq summary::after { overflow: hidden; }
