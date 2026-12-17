@@ -1,5 +1,5 @@
 import './globals.css';
-import { Inter, Source_Serif_4 } from 'next/font/google';
+import { Inter, Noto_Sans_Devanagari, Noto_Serif_Devanagari, Source_Serif_4 } from 'next/font/google';
 import Header from '@/components/Header';
 import TopBar from '@/components/TopBar';
 import Footer from '@/components/Footer';
@@ -12,6 +12,9 @@ import { graph, siteGraph } from '@/lib/schema';
 
 const serif = Source_Serif_4({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-serif-face', display: 'swap' });
 const sans = Inter({ subsets: ['latin'], variable: '--font-sans-face', display: 'swap' });
+// Devanagari faces for Hindi pages; not preloaded, so English pages never download them.
+const hiSans = Noto_Sans_Devanagari({ subsets: ['devanagari'], weight: ['400', '500', '600'], variable: '--font-hi-sans', display: 'swap', preload: false });
+const hiSerif = Noto_Serif_Devanagari({ subsets: ['devanagari'], weight: ['500', '600'], variable: '--font-hi-serif', display: 'swap', preload: false });
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
@@ -25,9 +28,9 @@ export const viewport = { width: 'device-width', initialScale: 1, themeColor: '#
 export default function RootLayout({ children }) {
   const tel = phoneE164();
   return (
-    <html lang="en-IN" className={`${serif.variable} ${sans.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${serif.variable} ${sans.variable} ${hiSans.variable} ${hiSerif.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js');if(location.pathname.indexOf('/hi')===0)document.documentElement.lang='hi-IN'" }} />
       </head>
       <body className="has-mbar">
         <a href="#main" className="skip">Skip to content</a>

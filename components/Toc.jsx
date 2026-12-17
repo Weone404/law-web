@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 // "On this page" with a liquid-glass highlight that glides to the section being read.
-export default function Toc({ items }) {
+export default function Toc({ items, label = 'On this page' }) {
   const [active, setActive] = useState(items[0]?.[0]);
   const [pill, setPill] = useState(null);
   const nav = useRef(null);
@@ -35,8 +35,8 @@ export default function Toc({ items }) {
   }, [active]);
 
   return (
-    <nav aria-label="On this page" className="toc" ref={nav}>
-      <p className="tag" style={{ marginBottom: 8 }}>On this page</p>
+    <nav aria-label={label} className="toc" ref={nav}>
+      <p className="tag" style={{ marginBottom: 8 }}>{label}</p>
       {pill && <span className="toc-glass" aria-hidden="true" style={{ transform: `translateY(${pill.top}px)`, height: pill.height }} />}
       {items.map(([id, label]) => (
         <a key={id} href={`#${id}`} aria-current={active === id ? 'location' : undefined}
