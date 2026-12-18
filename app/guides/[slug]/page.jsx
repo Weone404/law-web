@@ -1,5 +1,7 @@
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
+import CrmGuideView from '@/components/templates/CrmGuideView';
+import { crmPath, crmPost, crmPosts } from '@/lib/crm-blog';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import JsonLd from '@/components/JsonLd';
 import { RowArrow } from '@/components/Icons';
@@ -14,13 +16,33 @@ import { reviewOf } from '@/lib/reviews';
 const MATTER = { 'criminal-law': 'Criminal', 'family-law': 'Family', 'property-law': 'Property', 'civil-law': 'Civil' };
 import { articleNode, breadcrumbNode, graph, webPageNode } from '@/lib/schema';
 
-export const dynamicParams = false;
+// Guides approved in the CRM appear without a rebuild: unknown slugs are looked up there.
+export const dynamicParams = true;
 export const revalidate = 600; // picks up advocate sign-offs from the CRM
-export const generateStaticParams = () => GUIDES.map((g) => ({ slug: g.slug }));
+export async function generateStaticParams() {
+  const crm = (await crmPosts()).filter((p) => p.lang === 'en').map((p) => p.slug);
+  return [...new Set([...GUIDES.map((g) => g.slug), ...crm])].map((slug) => ({ slug }));
+}
+
+// A CRM post with the same address as a built-in guide is that guide's approved rewrite, so it wins.
+async function fromCrm(slug) {
+  const r = await crmPost(slug, 'en');
+  if (r && 'redirect' in r) {
+    if (r.redirect) permanentRedirect(crmPath(r.redirect, 'en'));
+    return null;
+  }
+  return r;
+}
 const id = (h) => h.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60);
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
+  const crm = await fromCrm(slug);
+  if (crm) {
+    // hreflang to the Hindi twin only once an advocate has reviewed the Hindi text (until then it is noindex).
+    const hiOk = crm.pair_slug && (await reviewOf(crmPath(crm.slug, 'en'), 'hi'));
+    return meta({ path: crmPath(crm.slug, 'en'), title: crm.title, description: crm.description, type: 'article', published: String(crm.published_at).slice(0, 10), modified: String(crm.updated_at).slice(0, 10), ...(hiOk ? { hiPath: crmPath(crm.pair_slug, 'hi') } : {}) });
+  }
   const g = guideBySlug(slug);
   if (!g) return {};
   return meta({ path: `/guides/${slug}`, title: g.metaTitle, description: g.metaDescription, type: 'article', published: g.updated || '2026-12-14', modified: g.updated });
@@ -28,6 +50,8 @@ export async function generateMetadata({ params }) {
 
 export default async function GuidePage({ params }) {
   const { slug } = await params;
+  const crm = await fromCrm(slug);
+  if (crm) return <CrmGuideView post={crm} lang="en" rev={await reviewOf(crmPath(crm.slug, 'en'))} />;
   const g = guideBySlug(slug);
   if (!g) notFound();
   const path = `/guides/${slug}`;
