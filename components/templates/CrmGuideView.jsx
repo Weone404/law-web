@@ -64,7 +64,7 @@ export default function CrmGuideView({ post, lang = 'en', rev = null, schema = t
         <article className="prose">
           <Markdown md={post.body_md} />
           {faqs.length > 0 && (
-            <section aria-labelledby="faq" className="g-sec">
+            <section aria-labelledby="faq">
               <h2 id="faq">{L.faq}</h2>
               <Faq items={faqs} />
             </section>
